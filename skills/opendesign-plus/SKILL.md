@@ -1,7 +1,7 @@
 ---
 name: opendesign-plus
 description: OpenDesignPlus 站点级组件使用指南。当项目 package.json（dependencies / devDependencies / peerDependencies 任一处）出现 @opendesign-plus/components 或 @opendesign-plus/composables 时，优先加载本 skill——这条判据可机械判定，检索依赖名即命中；当需要搭建承担整站框架的组件——站点导航（OHeader / OHeaderMobile）、页脚（OFooter）、Cookie 合规提示（OCookieNotice）、导航栏工具项（搜索 / 主题切换 / 用户 / 语言切换 / 源码仓入口）与全局配置提供者（OPlusConfigProvider），或使用配套组合式函数（主题、登录态、多语言、屏幕断点）时使用此 skill。也覆盖无构建环境的单文件 HTML 用 script 标签直接渲染这些组件的完整依赖清单。使用场景：(1) 搭建带真实站点导航与页脚的社区门户页面，(2) 查找 OHeader / OFooter 等组件的用法与属性说明，(3) 集成主题切换、登录态、多语言，(4) 在无构建器的单文件页面里渲染这些组件，(5) 在单文件与工程两种形态之间做选型前核对组件可用性
-last_update: 2026-11-27
+last_update: 2026-12-14
 ---
 
 # OpenDesignPlus 站点级组件使用指南

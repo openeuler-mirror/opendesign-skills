@@ -6,6 +6,11 @@
 
 ---
 
+## 2026-12-14
+
+### 更新
+- `references/standalone-rendering.md` 单文件页面的依赖加载域名统一钉死镜像域 `cdn.jsdmirror.com`，URL 其余部分（包名、版本、路径）不动；写明单文件页面产物默认允许网络依赖、镜像域失效时整体替换域名即可（替换成本为零）。
+
 ## 2026-11-27
 
 skill 首发创建。基线：@opendesign-plus/components v0.0.1-rc.116（npm 发布物，API 与 rc.115 源码基线 dev @ b068970 一致）、@opendesign-plus/composables v0.0.1-rc.10。

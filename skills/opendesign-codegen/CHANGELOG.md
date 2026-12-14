@@ -6,6 +6,26 @@
 
 ---
 
+## 2026-12-14
+
+### 新增
+- `references/standalone-base.html` 单文件产出三层底座模板（起点文件，头部带 `standalone-base v1` 版本标记，改版递增）：
+  - **token 层**：opendesign-token 主题 CSS（CDN 引入，内部递归解析响应式与栅格 token），手绘页同样消费；
+  - **工具层（技术栈契约）**：vue / vue-router / pinia / vueuse 四件全部 CDN 钉版注册、注册不应用，配「设计场景 → 栈件」映射样例（tab 切换→路由、共享状态→store、浏览器能力→composable）与路由契约注释（hash 模式系单文件原型环境约束，工程实施优先目标工程既有路由风格，无则 history——传「这里用 vue-router」，不传「这里用 hash」）；
+  - **组件层三选一**（OpenDesign UMD / 其他组件库 / 手绘+token，注释标切换位，默认 OpenDesign 档：dayjs 含插件 + process 垫片 + UMD，加载顺序 vue → vueuse → dayjs → 垫片 → UMD）；
+  - **画布全断点自适应**（不设家族固定画布）：顶导侧距与楼层容器消费 grid token（与楼层正文宽度同源）；楼层骨架（AppSection 形态 / banner / 卡片栅格）预置不应用，宽度与间距全消费 grid token；
+  - **离线内联档单源承载**：头部注释写清转换方法（下载哪些 URL、替换哪些标记位），不维护第二份内联版文件。
+- `references/examples/standalone-base-demo.html` 底座最小示例页：由底座现场生成——一个真组件（OButton）、一个 AppSection 楼层骨架、一次场景→栈件映射（tab 走 vue-router hash 路由），头部带规范版本锚（底座 v1 与 standalone-rendering.md）。同时是底座指纹的活样本。
+
+### 修正
+- `references/standalone-rendering.md` 单文件加载链的版本基线与三层底座模板对齐：opendesign UMD 与组件样式 `1.2.4` → `1.2.7-sp3`，opendesign-token `0.0.10` → `0.1.2`，新 URL 均实测 CDN 200。此前该文档自称底座加载链的规范来源，钉的却是最底座实测链的旧版，规范文反而成了偏离方。
+
+### 更新
+- `references/standalone-rendering.md` 单文件 DEMO 的依赖加载域名统一钉死镜像域 `cdn.jsdmirror.com`，URL 其余部分（包名、版本、路径）不动；写明单文件 DEMO 产物默认允许网络依赖、镜像域失效时整体替换域名即可（替换成本为零）；包内文件清单核对命令改用 unpkg `?meta`。
+- `SKILL.md` 起手步骤与参考文件索引指向底座：单文件 DEMO 从 `references/standalone-base.html` 起步，加载链与坑见 `standalone-rendering.md`；`standalone-rendering.md` 开篇同步注明（底座与规范文冲突时以规范文为准）。
+- `references/standalone-rendering.md` 加载链叙述按 1.2.7-sp3 的装载期事实补全：UMD 装载期会取 `dayjs/plugin/customParseFormat` 插件并 `dayjs.extend`，CDN 清单补 dayjs customParseFormat 插件脚本，垫片改为插件键名桥接 + process 两处同块注入（与底座同款链）。
+- `SKILL.md` 顶部按需链接清单里指向 opendesign-components 的一行去掉「46 个」组件计数，改为「各组件的 Props/Events/Slots」——组件数量随版本演进反复过期且无实际信息量，链接行只负责指路。
+
 ## 2026-11-27
 
 ### 更新

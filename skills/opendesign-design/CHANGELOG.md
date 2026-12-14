@@ -37,6 +37,23 @@
 
 ---
 
+## 2026-12-14
+
+### 更新
+- `SKILL.md` 顶部入口分流块补「单文件 HTML 产出从三层底座起步」：两条路由（用 OpenDesign 设计系统走 codegen 直出；不用则会话直出、不加载 codegen 技能）各自指向 `../opendesign-codegen/references/standalone-base.html`（token / 工具 / 组件三层，各层独立可选，不用 OpenDesign 时组件层切「手绘 + token」档、token 层照常消费）为起点；与生成前门禁的分工写清（门禁管路线选择要拍板，底座管选完路线后从哪起步）。
+
+### 修正
+- **滞后示例对齐现行规范（references/examples/）**：
+  - [dropdown-demo.html](references/examples/dropdown-demo.html)：下拉面板圆角由硬编码 4px 改为消费 `var(--o-radius_control-xs)`（面板圆角档位随目标社区 token）；间距 / 阴影 / 菜单项高度逐项核对与 dropdown.md 一致；
+  - [search-demo.html](references/examples/search-demo.html)：补搜索框布局硬约束演示（同排与其他组件并存时让位右侧、独排左对齐，hard-constraints §1.4）；搜索框与建议面板圆角同步改为 token 消费；三态描边 / 清除按钮显隐 / 建议面板交互细节经核对与 search.md 一致；
+  - 卡片验收页家族四处（[opendesign-card-check.html](references/examples/opendesign-card-check.html) / [opendesign-floor-card-check.html](references/examples/opendesign-floor-card-check.html) / [opendesign-floor-card-5check.html](references/examples/opendesign-floor-card-5check.html) / [opendesign-floor-card-7check.html](references/examples/opendesign-floor-card-7check.html)）补「卡内数据统计栏（stats-bar）」验收样板：无评分左对齐 / 含评分评分居左其余居右两态，规格按 card.md 规则 7（类名 .stats-bar · tip1 14px / 行高 22 / 字重 400 · info3 · 统计项内图标↔文字 8px · 统计项间 16px · 无背景无边框）；统计栏与 Footer 同构占卡底槽位、图标 16×16、窄卡换行为演示取值（规范未定义，已在页内标注待回写确认）。
+
+### 新增
+- **生成前门禁：路线级选择与封闭枚举增删须用户拍板**：产出物走手绘 HTML 原型还是渲染真实组件、整页组件库选型、整页技术形态这类路线级选择，以及需求已用「分为 / 包括 / 列举」等字样给出封闭清单时的条目增删，动手前一律列为待决策人确认项请用户拍板，禁止 AI 自行裁定后只在交付说明带一句结论或事后补记「无需拍板」。触发句落在两个必经步骤位：顶部入口分流块（判不出用户要哪一种产物时分流结论先拍板）与第三步楼层工单 `components` 栏（需求点名组件等封闭清单的增删先停下裁定，与既有选型门禁同栏并列）。枚举取值校验沿用既有口径（非法值给合法值请用户修正、AI 不得自行扩展）；token 级、纯实现级取值维持 AI 自裁不扩权。无破坏性：不动任何生成规格与既有门禁语义，已生成产物不受影响。
+- **示例页规范版本锚**：上述六处示例页头部标注对应规范（components/dropdown.md · search.md · card.md、floors/floor-card.md）最后改版日期；规范改版后按锚核对示例是否滞后。锚为检测辅助，不自动拦截。
+
+---
+
 ## 2026-12-09
 
 ### 新增
