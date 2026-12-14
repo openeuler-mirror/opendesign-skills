@@ -37,10 +37,10 @@ pnpx skills experimental_install
 | Skill | 包名 | 覆盖范围 | 入口文件 | 变更记录 |
 |-------|------|---------|---------|---------|
 | [opendesign-application](#opendesign-application) | `@opensig/opendesign` + `@opensig/opendesign-token` | 工程化落地指南（主题集成 + 样式基础设施 + 脚手架 + Code Review） | [SKILL.md](skills/opendesign-application/SKILL.md) | [CHANGELOG.md](skills/opendesign-application/CHANGELOG.md) |
-| [opendesign-components](#opendesign-components) | `@opensig/opendesign` | 48 个 Vue 3 UI 组件 | [SKILL.md](skills/opendesign-components/SKILL.md) | [CHANGELOG.md](skills/opendesign-components/CHANGELOG.md) |
+| [opendesign-components](#opendesign-components) | `@opensig/opendesign` | 52 个 Vue 3 UI 组件 | [SKILL.md](skills/opendesign-components/SKILL.md) | [CHANGELOG.md](skills/opendesign-components/CHANGELOG.md) |
 | [opendesign-scripts](#opendesign-scripts) | `@opensig/open-scripts` | 5 个 CLI 构建命令 | [SKILL.md](skills/opendesign-scripts/SKILL.md) | [CHANGELOG.md](skills/opendesign-scripts/CHANGELOG.md) |
 | [opendesign-tokens](#opendesign-tokens) | `@opensig/opendesign-token` | 3 套主题的设计令牌体系 | [SKILL.md](skills/opendesign-tokens/SKILL.md) | [CHANGELOG.md](skills/opendesign-tokens/CHANGELOG.md) |
-| [opendesign-design](#opendesign-design) | 无 npm 包 | 27 个组件设计规范 + 7 楼层模板 + 536 变体 + 187 图标 | [SKILL.md](skills/opendesign-design/SKILL.md) | [CHANGELOG.md](skills/opendesign-design/CHANGELOG.md) |
+| [opendesign-design](#opendesign-design) | 无 npm 包 | 27 个组件设计规范 + 8 楼层模板 + 536 变体 + 187 图标 | [SKILL.md](skills/opendesign-design/SKILL.md) | [CHANGELOG.md](skills/opendesign-design/CHANGELOG.md) |
 | [opendesign-codegen](#opendesign-codegen) | `@opensig/opendesign` + `@opensig/opendesign-token` | 设计意图直出合规 Vue+OpenDesign 代码（约束 + SFC 模板 + 示例） | [SKILL.md](skills/opendesign-codegen/SKILL.md) | [CHANGELOG.md](skills/opendesign-codegen/CHANGELOG.md) |
 | [opendesign-plus](#opendesign-plus) | `@opendesign-plus/components` + `@opendesign-plus/composables` | 10 个站点级组件（站点导航 / 页脚 / Cookie 提示 / 导航工具项 / 全局配置）+ 4 组组合式函数 + 单文件 UMD 加载清单 | [SKILL.md](skills/opendesign-plus/SKILL.md) | [CHANGELOG.md](skills/opendesign-plus/CHANGELOG.md) |
 
@@ -82,6 +82,7 @@ pnpx skills experimental_install
 ```
 skills/opendesign-application/
 ├── SKILL.md                          # 工程化总纲 + 红线 + 起手式 + 参考文件索引
+├── CHANGELOG.md                      # 变更记录
 ├── references/
 │   ├── getting-started.md            # 起手
 │   ├── theme-system.md               # 主题系统集成
@@ -105,35 +106,36 @@ skills/opendesign-application/
 - 获取组件代码示例和最佳实践
 - **通过 Pixso MCP 读取设计稿，将图层信息映射到对应组件并生成代码**
 
-**覆盖 48 个组件**（按字母序）：
+**覆盖 52 个组件**（按字母序）：
 
 | 组件 | 说明 | 组件 | 说明 |
 |------|------|------|------|
 | [Anchor](skills/opendesign-components/references/anchor.usage.md) | 锚点导航 | [Link](skills/opendesign-components/references/link.usage.md) | 链接 |
-| [Badge](skills/opendesign-components/references/badge.usage.md) | 徽标 | [Loading](skills/opendesign-components/references/loading.usage.md) | 加载遮罩 |
-| [Breadcrumb](skills/opendesign-components/references/breadcrumb.usage.md) | 面包屑 | [Menu](skills/opendesign-components/references/menu.usage.md) | 导航菜单 |
-| [Button](skills/opendesign-components/references/button.usage.md) | 按钮 | [Message](skills/opendesign-components/references/message.usage.md) | 全局消息 |
-| [Card](skills/opendesign-components/references/card.usage.md) | 卡片 | [Pagination](skills/opendesign-components/references/pagination.usage.md) | 分页 |
-| [Carousel](skills/opendesign-components/references/carousel.usage.md) | 轮播 | [Popover](skills/opendesign-components/references/popover.usage.md) | 气泡卡片 |
-| [Cascader](skills/opendesign-components/references/cascader.usage.md) | 级联选择 | [Popup](skills/opendesign-components/references/popup.usage.md) | 弹出层 |
-| [Checkbox](skills/opendesign-components/references/checkbox.usage.md) | 复选框（含 Group） | [Progress](skills/opendesign-components/references/progress.usage.md) | 进度条 |
-| [Collapse](skills/opendesign-components/references/collapse.usage.md) | 折叠面板 | [Radio](skills/opendesign-components/references/radio.usage.md) | 单选框（含 Group） |
-| [ConfigProvider](skills/opendesign-components/references/config-provider.usage.md) | 全局配置 | [Rate](skills/opendesign-components/references/rate.usage.md) | 评分 |
-| [DataTable](skills/opendesign-components/references/data-table.usage.md) | 数据表格 | [Result](skills/opendesign-components/references/result.usage.md) | 结果页 |
-| [Dialog](skills/opendesign-components/references/dialog.usage.md) | 对话框 | [Scrollbar](skills/opendesign-components/references/scrollbar.usage.md) | 滚动条 |
-| [Divider](skills/opendesign-components/references/divider.usage.md) | 分割线 | [Select](skills/opendesign-components/references/select.usage.md) | 下拉选择（含 OptionGroup） |
-| [Dropdown](skills/opendesign-components/references/dropdown.usage.md) | 下拉菜单 | [Skeleton](skills/opendesign-components/references/skeleton.usage.md) | 骨架屏 |
-| [Figure](skills/opendesign-components/references/figure.usage.md) | 图片 | [Slider](skills/opendesign-components/references/slider.usage.md) | 滑块 |
-| [Form](skills/opendesign-components/references/form.usage.md) | 表单（含 FormItem） | [Step](skills/opendesign-components/references/step.usage.md) | 步骤条 |
-| [Grid](skills/opendesign-components/references/grid.usage.md) | 栅格布局 | [Switch](skills/opendesign-components/references/switch.usage.md) | 开关 |
-| [Icon](skills/opendesign-components/references/icon.usage.md) | 图标 | [Tab](skills/opendesign-components/references/tab.usage.md) | 标签页 |
-| [ImageViewer](skills/opendesign-components/references/image-viewer.usage.md) | 图片预览 | [Tag](skills/opendesign-components/references/tag.usage.md) | 标签 |
-| [Input](skills/opendesign-components/references/input.usage.md) | 输入框 | [Textarea](skills/opendesign-components/references/textarea.usage.md) | 文本域 |
-| [InputNumber](skills/opendesign-components/references/input-number.usage.md) | 数字输入框 | [Toast](skills/opendesign-components/references/toast.usage.md) | 轻提示 |
-| [IpInput](skills/opendesign-components/references/ip-input.usage.md) | IP 地址输入框 | [Toggle](skills/opendesign-components/references/toggle.usage.md) | 切换按钮 |
-| [Layer](skills/opendesign-components/references/layer.usage.md) | 浮层基础组件 | [Tour](skills/opendesign-components/references/tour.usage.md) | 漫游引导 |
-| — | — | [Upload](skills/opendesign-components/references/upload.usage.md) | 上传 |
-| — | — | [VirtualList](skills/opendesign-components/references/virtual-list.usage.md) | 虚拟列表 |
+| [Avatar](skills/opendesign-components/references/avatar.usage.md) | 头像（含 Group） | [Loading](skills/opendesign-components/references/loading.usage.md) | 加载遮罩 |
+| [Badge](skills/opendesign-components/references/badge.usage.md) | 徽标 | [Menu](skills/opendesign-components/references/menu.usage.md) | 导航菜单 |
+| [Breadcrumb](skills/opendesign-components/references/breadcrumb.usage.md) | 面包屑 | [Message](skills/opendesign-components/references/message.usage.md) | 全局消息 |
+| [Button](skills/opendesign-components/references/button.usage.md) | 按钮 | [Pagination](skills/opendesign-components/references/pagination.usage.md) | 分页 |
+| [Card](skills/opendesign-components/references/card.usage.md) | 卡片 | [Popover](skills/opendesign-components/references/popover.usage.md) | 气泡卡片 |
+| [Carousel](skills/opendesign-components/references/carousel.usage.md) | 轮播 | [Popup](skills/opendesign-components/references/popup.usage.md) | 弹出层 |
+| [Cascader](skills/opendesign-components/references/cascader.usage.md) | 级联选择 | [Progress](skills/opendesign-components/references/progress.usage.md) | 进度条 |
+| [CascaderV2](skills/opendesign-components/references/cascader-v2.usage.md) | 级联选择器（V2） | [Radio](skills/opendesign-components/references/radio.usage.md) | 单选框（含 Group） |
+| [Checkbox](skills/opendesign-components/references/checkbox.usage.md) | 复选框（含 Group） | [Rate](skills/opendesign-components/references/rate.usage.md) | 评分 |
+| [Collapse](skills/opendesign-components/references/collapse.usage.md) | 折叠面板 | [Result](skills/opendesign-components/references/result.usage.md) | 结果页 |
+| [ConfigProvider](skills/opendesign-components/references/config-provider.usage.md) | 全局配置 | [Scrollbar](skills/opendesign-components/references/scrollbar.usage.md) | 滚动条 |
+| [DataTable](skills/opendesign-components/references/data-table.usage.md) | 数据表格 | [Select](skills/opendesign-components/references/select.usage.md) | 下拉选择（含 OptionGroup） |
+| [DatePicker](skills/opendesign-components/references/date-picker.usage.md) | 日期选择器 | [Skeleton](skills/opendesign-components/references/skeleton.usage.md) | 骨架屏 |
+| [Dialog](skills/opendesign-components/references/dialog.usage.md) | 对话框 | [Slider](skills/opendesign-components/references/slider.usage.md) | 滑块 |
+| [Divider](skills/opendesign-components/references/divider.usage.md) | 分割线 | [Step](skills/opendesign-components/references/step.usage.md) | 步骤条 |
+| [Dropdown](skills/opendesign-components/references/dropdown.usage.md) | 下拉菜单 | [Switch](skills/opendesign-components/references/switch.usage.md) | 开关 |
+| [Figure](skills/opendesign-components/references/figure.usage.md) | 图片 | [Tab](skills/opendesign-components/references/tab.usage.md) | 标签页 |
+| [Form](skills/opendesign-components/references/form.usage.md) | 表单（含 FormItem） | [Tag](skills/opendesign-components/references/tag.usage.md) | 标签 |
+| [Grid](skills/opendesign-components/references/grid.usage.md) | 栅格布局 | [Textarea](skills/opendesign-components/references/textarea.usage.md) | 文本域 |
+| [Icon](skills/opendesign-components/references/icon.usage.md) | 图标 | [TimePicker](skills/opendesign-components/references/time-picker.usage.md) | 时间选择器 |
+| [ImageViewer](skills/opendesign-components/references/image-viewer.usage.md) | 图片预览 | [Toast](skills/opendesign-components/references/toast.usage.md) | 轻提示 |
+| [Input](skills/opendesign-components/references/input.usage.md) | 输入框 | [Toggle](skills/opendesign-components/references/toggle.usage.md) | 切换按钮 |
+| [InputNumber](skills/opendesign-components/references/input-number.usage.md) | 数字输入框 | [Tour](skills/opendesign-components/references/tour.usage.md) | 漫游引导 |
+| [IpInput](skills/opendesign-components/references/ip-input.usage.md) | IP 地址输入框 | [Upload](skills/opendesign-components/references/upload.usage.md) | 上传 |
+| [Layer](skills/opendesign-components/references/layer.usage.md) | 浮层基础组件 | [VirtualList](skills/opendesign-components/references/virtual-list.usage.md) | 虚拟列表 |
 
 > 跳过：OTable（按规则不生成 skill）
 
@@ -141,10 +143,12 @@ skills/opendesign-application/
 ```
 skills/opendesign-components/
 ├── SKILL.md                          # 主 skill 文件（含安装指南和组件索引）
+├── CHANGELOG.md                      # 变更记录
 └── references/
-    ├── {component}.visual.md         # 视觉识别（×48）
-    ├── {component}.usage.md         # 代码使用（×48）
-    └── {component}.style.md         # 样式定制（×48）
+    ├── {component}.visual.md         # 视觉识别（×52）
+    ├── {component}.usage.md          # 代码使用（×52）
+    ├── {component}.style.md          # 样式定制（×52）
+    └── composition-patterns.md        # 组件组合范式（跨组件组合模式）
 ```
 
 ---
@@ -174,6 +178,7 @@ skills/opendesign-components/
 ```
 skills/opendesign-scripts/
 ├── SKILL.md                          # 主 skill 文件（含安装指南和命令详解）
+├── CHANGELOG.md                      # 变更记录
 └── references/
     └── {command}.md                  # 各命令的 skill 文件（×5）
 ```
@@ -214,6 +219,7 @@ skills/opendesign-scripts/
 ```
 skills/opendesign-tokens/
 ├── SKILL.md                          # 主 skill 文件（含 token 体系说明）
+├── CHANGELOG.md                      # 变更记录
 ├── scripts/                          # Token CLI（校验 + 反查）
 │   ├── bin.mjs                      # 统一入口
 │   ├── check-tokens.mjs             # 向后兼容入口
@@ -238,13 +244,13 @@ skills/opendesign-tokens/
 **适用场景**：
 - 生成符合 OpenDesign 规范的按钮、输入框、卡片、导航等 UI 组件与整页 HTML 设计原型
 - 应用栅格 / 颜色 / 字号 / 间距 / 圆角等设计规范（PC/MB 双断点变量映射硬约束）
-- 按楼层模板搭建页面框架（导航 / Banner / 卡片栅格 / 页脚等 7 个楼层模板）
+- 按楼层模板搭建页面框架（导航 / Banner / 卡片栅格 / 页脚等 8 个楼层模板）
 - 产出物与 opendesign-codegen 共用 `--o-*` Token 体系，可转译为 Vue SFC 生产代码
 - 含图标场景直接使用内置 SVG 图标资源
 
 **覆盖范围**：
 - **27 个组件设计规范**：OAnchor / OBanner / OBreadcrumb / OButton / OCard / OCarousel / OCheckbox / ODataTable / ODialog / ODivider / ODropdown / OInput / OLink / OLoading / OMenu / OMessage / ONavigation / OPagination / ORadio / OScrollbar / OSearch / OSelect / OStep / OSwitch / OTab / OTag / OToggle
-- **7 个楼层模板**：导航 / 导航下拉面板 · 平铺式 / 导航下拉面板 · 分类平铺式 / Banner / 卡片栅格 / 图文特色 / 页脚
+- **8 个楼层模板**：导航 / 导航下拉面板 · 平铺式 / 导航下拉面板 · 分类平铺式 / Banner / 卡片栅格 / 通用楼层卡片模块 / 图文特色 / 页脚
 - **536 个 UI 组件变体**的 `componentKey` 索引
 - **187 个图标**的 `componentKey` 索引（独立图标库 `kbqInwBrCTGnM0MsPJDgvA`）
 
@@ -270,12 +276,13 @@ skills/opendesign-design/
 ├── README.md                         # 使用说明与目录结构
 ├── components/                       # 27 个组件设计规范
 │   └── {component}.md
-├── floors/                           # 7 个楼层模板
+├── floors/                           # 8 个楼层模板
 │   └── {type}.md
 ├── global/                           # 全局约束与规范（必加载）
 │   ├── hard-constraints.md           # 变量映射硬约束 + 组件组合规则（唯一真源）
 │   ├── interaction-rules.md          # 通用交互规范（速查副本）
 │   ├── layout-rules.md              # 栅格 / 断点 / 间距速查（速查副本）
+│   ├── responsive-design.md          # 多端适配设计规范（流式 / 换版 / 降级判定）
 │   ├── component-doc-spec.md         # 组件文档编写规范
 │   └── qa-checklist/
 │       └── component-html-qa-checklist.md
@@ -284,6 +291,7 @@ skills/opendesign-design/
     │   ├── component-keys.md         # 536 个 UI 组件变体 componentKey 索引
     │   └── icon-keys.md              # 187 个图标 componentKey 索引
     ├── designer-guide.md             # 设计师使用指南
+    ├── page-brief-template.md        # 调用填空模板与页面需求单 / 楼层工单格式
     ├── examples/                     # HTML 示例文件
     └── assets/                       # SVG 图标资源（按组件名分子目录）
 ```
@@ -306,8 +314,8 @@ skills/opendesign-design/
 **核心产物**：
 - 合规 Vue SFC 起手模板（真实 O 组件 + `--o-`/`--o-r-` token + scoped SCSS + 响应式 + i18n 占位）
 - 设计意图 → OpenDesign 组件选用速查（关键 props/slots + 直出代码片段）
-- 生成后四维度自检清单（含「常见违规→修正」速查与 grep 命令）
-- 两个 `.vue` 示例：楼层 + 卡片栅格、带筛选的列表页
+- 生成后五维度自检清单（含「常见违规→修正」速查与 grep 命令）
+- 三个示例：两个 `.vue`（楼层 + 卡片栅格、带筛选的列表页）与一个底座最小示例页
 
 **与其他 skill 的关系**：
 - 取值看 `opendesign-tokens`，组件 API 看 `opendesign-components`，本 skill 负责把两者 + 工程规范合成「设计意图 → 合规 Vue 代码」的一步直出
@@ -317,14 +325,19 @@ skills/opendesign-design/
 ```
 skills/opendesign-codegen/
 ├── SKILL.md                          # 入口：四大约束 + 硬规则 + 工作流
+├── CHANGELOG.md                      # 变更记录
 └── references/
     ├── starter-page.vue              # 合规 SFC 起手模板
+    ├── page-structure.md             # 页面结构推导（需求 → 楼层 → 组件）
     ├── component-cheatsheet.md       # 设计意图 → OpenDesign 组件速查
     ├── engineering-rules.md          # 工程落地约束
+    ├── standalone-rendering.md       # 单文件 DEMO：UMD + CDN 渲染 OpenDesign
+    ├── standalone-base.html          # 单文件三层底座模板（token / 工具 / 组件）
     ├── checklist.md                  # 生成后自检清单
     └── examples/
         ├── feature-section.vue       # 示例：楼层 + 卡片栅格
-        └── list-filter-page.vue      # 示例：带筛选的列表页
+        ├── list-filter-page.vue      # 示例：带筛选的列表页
+        └── standalone-base-demo.html # 底座最小示例页
 ```
 
 ---
@@ -382,7 +395,7 @@ skills/opendesign-plus/
    └──────────────────────────┘         │       │ 提供主题变量         │ gen:icon / build
                                         │       ▼                    ▼
                                         │   opendesign-components ◄──┘
-                                        │   (48 个 Vue 3 UI 组件)
+                                        │   (52 个 Vue 3 UI 组件)
                                         │       │
                                         │       │ 被业务项目使用          opendesign-plus
                                         │       ▼                      (站点级组件：整站骨架，
@@ -420,13 +433,13 @@ skills/opendesign-plus/
 |------|------|
 | Skill 大类 | 7 |
 | 工程化落地指南 | 5 reference + 2 脚手架 |
-| 组件 Skill（代码侧） | 46 |
+| 组件 Skill（代码侧） | 52 |
 | 站点级组件 Skill（代码侧） | 10 组件 + 4 组组合式函数 |
 | 脚本 Skill | 5 |
 | Token 参考 | 7 |
-| 组件设计规范（设计侧） | 21 |
+| 组件设计规范（设计侧） | 27 |
 | componentKey 变体索引 | 536 |
 | 图标 componentKey 索引 | 187 |
-| 代码直出约束/模板/示例 | 6 |
+| 代码直出约束/模板/示例 | 10 |
 | 站点级单文件加载清单与快照 | 1 + 27 快照 |
-| 参考文件总计 | 124 |
+| 参考文件总计 | 140 |

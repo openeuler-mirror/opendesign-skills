@@ -1,7 +1,7 @@
 ---
 name: opendesign-codegen
 description: OpenDesign 代码直出指南。当设计师（尤其各社区体验/设计团队）让 AI 工具把需求/设计意图直接做成页面、组件或单文件 DEMO 时使用此 skill——AI 应**直接生成符合工程规范的 Vue 3 + OpenDesign 代码**（真实 O 组件 + --o- 设计 token + scoped SCSS + BEM + i18n），渲染出来即设计稿，无需"先出 HTML 再转代码"的中间步骤。提供页面结构推导（双入口分流：承接上游楼层规划/组件清单，或四步自推）、四大约束（视觉 Token / 组件用法 / 布局响应式 / 工程落地）、合规 SFC 起手模板、单文件 DEMO 的 UMD+CDN standalone HTML 渲染、组件选用速查、生成后自检清单（工程四维度 + 设计基本盘）。两个入口都以使用 OpenDesign 为前提：工程内代码要求目标仓 UI 库为 @opensig/opendesign（生成前先读目标仓根 AGENTS.md + rules/ 按其框架族/i18n/别名/SEO 约定适配）；单文件 DEMO 要求已确认使用 OpenDesign 设计系统——未使用 OpenDesign 的自由视觉单文件生成不适用本 skill。复用 opendesign-tokens 与 opendesign-components，不重复其内容。
-last_update: 2026-11-27
+last_update: 2026-12-14
 ---
 
 # OpenDesign 代码直出指南
@@ -14,7 +14,7 @@ last_update: 2026-11-27
 > 本 skill **不重复** Token 表与组件 API，按需链接：
 > - 从需求推导页面楼层结构 → [references/page-structure.md](references/page-structure.md)
 > - 全量 Token（六主题 / 响应式 / 24 栅格 / 色值反查）→ [`../opendesign-tokens/SKILL.md`](../opendesign-tokens/SKILL.md)
-> - 46 个组件的 Props/Events/Slots → [`../opendesign-components/SKILL.md`](../opendesign-components/SKILL.md)
+> - 各组件的 Props/Events/Slots → [`../opendesign-components/SKILL.md`](../opendesign-components/SKILL.md)
 > - 站点级组件（OHeader / OFooter / OCookieNotice 等承担整站骨架的组件，前提是项目已使用或确需 OpenDesignPlus）→ [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md)
 > - 想产 HTML 设计原型而非生产代码 → [`../opendesign-design/SKILL.md`](../opendesign-design/SKILL.md)
 
@@ -130,7 +130,7 @@ last_update: 2026-11-27
    - 需要图标/构建/样式等 **CLI 命令**（`gen:icon`/`build-style` 等）→ 读 [`../opendesign-scripts/SKILL.md`](../opendesign-scripts/SKILL.md)。
    - 需对照**设计稿规范**（栅格/断点/组件视觉规格）→ 读 [`../opendesign-design/SKILL.md`](../opendesign-design/SKILL.md)。
    - 本 skill 顶部链接与 `component-cheatsheet.md` 只是索引，**真值以同级 skill 文件为准**。
-4. **起手**：工程内代码复制 `references/starter-page.vue`；单文件 DEMO 按 [references/standalone-rendering.md](references/standalone-rendering.md) 的依赖清单与加载顺序搭骨架。
+4. **起手**：工程内代码复制 `references/starter-page.vue`；单文件 DEMO 复制 [references/standalone-base.html](references/standalone-base.html)（三层底座：token / 工具 / 组件，各自独立可选）起步，加载链与已知坑见 [references/standalone-rendering.md](references/standalone-rendering.md)。
 5. **直接写代码**：用真实 `@opensig/opendesign` 组件搭结构，样式全用 `var(--o-*)`/`var(--o-r-*)`，文案走 i18n，列表用 `v-for`+语义 `:key`。
 6. **自检**：逐项核对 [references/checklist.md](references/checklist.md)，修正所有违规；对生成的文件跑 Token CLI 扫描确认无捏造或拼错的 token（`node skills/opendesign-tokens/scripts/bin.mjs scan <file> --theme <主题> --strict`）。
 7. 交付即生产代码 —— 渲染出来就是设计稿，无中间转换。
@@ -144,6 +144,8 @@ last_update: 2026-11-27
 - [references/component-cheatsheet.md](references/component-cheatsheet.md) — 设计意图 → OpenDesign 组件速查（控件级）
 - [references/engineering-rules.md](references/engineering-rules.md) — 工程落地约束
 - [references/standalone-rendering.md](references/standalone-rendering.md) — 单文件 DEMO 主路径：UMD + CDN 单文件 HTML 渲染真实 OpenDesign 组件
+- [references/standalone-base.html](references/standalone-base.html) — 单文件 DEMO 起点模板：三层底座（token / 工具 / 组件，各自独立可选；含路由契约与场景→栈件映射样例、楼层骨架预置件、离线内联转换方法）
 - [references/checklist.md](references/checklist.md) — 生成后自检清单（工程四维度 + 设计基本盘）
 - [references/examples/feature-section.vue](references/examples/feature-section.vue) — 示例：楼层 + 卡片栅格
 - [references/examples/list-filter-page.vue](references/examples/list-filter-page.vue) — 示例：带筛选的列表页
+- [references/examples/standalone-base-demo.html](references/examples/standalone-base-demo.html) — 示例：底座最小验收页（真组件 + AppSection 楼层骨架 + tab 走 vue-router hash 路由，规范版本锚在头部）

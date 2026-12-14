@@ -2,13 +2,13 @@
 
 # 单文件页面：standalone HTML 渲染 OpenDesignPlus（UMD + CDN）
 
-无工程环境、需要浏览器直接打开即渲染**真实站点级组件**的单文件 HTML（原型页 / 演示页 / 设计评审产物）走本文件的加载方式。与 `opendesign-codegen` skill 的单文件渲染清单是**同族不同链**：那条链渲染通用组件（`@opensig/opendesign`），本链在它之上再接入站点级组件（`@opendesign-plus/components` 与 composables），多出 pinia、composables、element-plus、components UMD 四层与三处垫片——本文件自含完整清单，不要求先读那条链。
+无工程环境、需要浏览器直接打开即渲染**真实站点级组件**的单文件 HTML（原型页 / 演示页 / 设计评审产物）走本文件的加载方式。与 `opendesign-codegen` skill 的单文件渲染清单是**同族不同链**：那条链渲染通用组件（`@opensig/opendesign`），本链在它之上再接入站点级组件（`@opendesign-plus/components` 与 composables），多出 pinia、composables、element-plus、components UMD 四层与三处垫片——本文件自含完整清单，不要求先读那条链。单文件页面产物默认允许网络依赖；依赖加载域名统一钉死镜像域 cdn.jsdmirror.com，镜像域失效时整体替换域名即可——包名、版本与路径一字不动，替换成本为零。
 
 ## 可用性状态（先核对再选型）
 
 | 包 | 浏览器 UMD 状态（2026-11 基线） |
 |----|--------------------------------|
-| `@opendesign-plus/components` | **rc.116 起官方 npm 发布产物含 UMD**（`dist/components.umd.min.js`，`unpkg` 字段同指；实测 rc.116 dist 清单与 CDN 可引），CDN 直引：`https://cdn.jsdelivr.net/npm/@opendesign-plus/components@0.0.1-rc.116/dist/components.umd.min.js`。**发版策略注意：直引必须钉具体版本号**——该包 npm `latest` 标签不随发布移动（实测停在 0.0.1-rc.2，每版打独立标签 `0.0.1_rc.N`），裸包名直引会拿到早期版本；取发布列表里版本号最高或最晚发布的。低于 rc.116 的版本无 UMD 文件，需本地构建 |
+| `@opendesign-plus/components` | **rc.116 起官方 npm 发布产物含 UMD**（`dist/components.umd.min.js`，`unpkg` 字段同指；实测 rc.116 dist 清单与 CDN 可引），CDN 直引：`https://cdn.jsdmirror.com/npm/@opendesign-plus/components@0.0.1-rc.116/dist/components.umd.min.js`。**发版策略注意：直引必须钉具体版本号**——该包 npm `latest` 标签不随发布移动（实测停在 0.0.1-rc.2，每版打独立标签 `0.0.1_rc.N`），裸包名直引会拿到早期版本；取发布列表里版本号最高或最晚发布的。低于 rc.116 的版本无 UMD 文件，需本地构建 |
 | `@opendesign-plus/composables` | npm 已发布（rc.10 起），CDN 直引 `dist/umd/index.umd.js` |
 | `@opensig/opendesign` / token / vue / vueuse / dayjs / pinia / element-plus | 均已发布，CDN 直引 |
 
@@ -18,11 +18,11 @@
 
 ```html
 <!-- 1. 主题语义 token（--o-* 与响应式 --o-r-*；内部 @import 由 CDN 递归解析） -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@opensig/opendesign-token@0.1.1/themes/e.light.token.css" />
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@opensig/opendesign-token@0.1.2/themes/e.light.token.css" />
 <!-- 2. 通用组件样式（含 [data-o-theme] 主题块，是全量组件样式的超集） -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@opensig/opendesign@1.2.7-sp2/dist/theme/openeuler/index.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@opensig/opendesign@1.2.7-sp2/dist/theme/openeuler/index.min.css" />
 <!-- 3. 站点级组件样式：components.css（rc.116 起随 UMD 同版发布在 npm dist）。组件样式不随 UMD 脚本注入，必须单独引 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@opendesign-plus/components@0.0.1-rc.116/dist/components.css" />
+<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@opendesign-plus/components@0.0.1-rc.116/dist/components.css" />
 ```
 
 > 主题按社区换 token 文件（`e.*` → `a.*` / `k.*` / `m.*` / `g.*` / `u.*`），`<html data-o-theme>` 取值与之一致。
@@ -53,28 +53,28 @@
 | video.js `dist/video.min.js` | 8.23.7 | `videojs` | 页面用到含视频播放的内容组件（如 OMeetingPlayback） |
 | cropperjs `dist/cropper.min.js` | 1.6.2（必须 1.x——2.x 是 ESM-only，无 UMD 全局可引） | `Cropper` | 页面用到含图片裁剪的内容组件 |
 
-- CDN 路径：`https://cdn.jsdelivr.net/npm/video.js@8.23.7/dist/video.min.js`、`https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js`。
+- CDN 路径：`https://cdn.jsdmirror.com/npm/video.js@8.23.7/dist/video.min.js`、`https://cdn.jsdmirror.com/npm/cropperjs@1.6.2/dist/cropper.min.js`。
 - 两包的 CSS 已随 `components.css` 打包，补载 script 时**无需另引样式**。
 - 机制：components UMD 装载期从 window 读这两个全局，缺失时 interop 把它包成空占位对象、不报错——缺载不报错不代表不需要，用到对应组件时功能会整体缺失。
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/vue@3.5.34/dist/vue.global.prod.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@vueuse/core@14.3.0/dist/index.iife.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@vueuse/shared@14.3.0/dist/index.iife.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.20/dayjs.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.20/plugin/customParseFormat.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/vue@3.5.34/dist/vue.global.prod.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/@vueuse/core@14.3.0/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/@vueuse/shared@14.3.0/dist/index.iife.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/dayjs@1.11.20/dayjs.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/dayjs@1.11.20/plugin/customParseFormat.js"></script>
 <script>
   window['dayjs/plugin/customParseFormat'] = { js: window.dayjs_plugin_customParseFormat };
   window.process = window.process || { env: { NODE_ENV: 'production' } };
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@opensig/opendesign@1.2.7-sp2/dist/opendesign.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pinia@3.0.4/dist/pinia.iife.prod.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@opendesign-plus/composables@0.0.1-rc.10/dist/umd/index.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/element-plus@2.13.1/dist/index.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@opendesign-plus/components@0.0.1-rc.116/dist/components.umd.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/@opensig/opendesign@1.2.7-sp2/dist/opendesign.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/pinia@3.0.4/dist/pinia.iife.prod.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/@opendesign-plus/composables@0.0.1-rc.10/dist/umd/index.umd.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/element-plus@2.13.1/dist/index.full.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/@opendesign-plus/components@0.0.1-rc.116/dist/components.umd.min.js"></script>
 <!-- 条件加载（用到才补，只用站点级组件时省略）
-<script src="https://cdn.jsdelivr.net/npm/video.js@8.23.7/dist/video.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/video.js@8.23.7/dist/video.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
 -->
 ```
 
