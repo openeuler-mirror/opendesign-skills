@@ -10,7 +10,7 @@
  *
  * 校验项（error 级）：
  *   E1 圆角白名单外直值——档位圆角必须写 var(--o-radius_*) / var(--o-radius_control-*)，
- *      直值仅允许组件文档明示的形状语义特例（胶囊 100px、medium 按钮 16px、Tab 指示器 9px、
+ *      直值仅允许组件文档明示的形状语义特例（胶囊 100px、Tab 指示器 9px、
  *      圆形 50%、0）；8px 降为 warn（仅 dialog ≤600 档直值特例与半屏弹窗顶圆角允许）。
  *   E2 弹窗面板宽度写死 px——dialog.md Part B 五档表：宽度挂 var(--o-r-grid-N)，「全页面」写 100%。
  *   E3 弹窗操作区按钮非 o-button / o-textbtn 类名——dialog.md 容器组件组合规则（宿主条款）。
@@ -134,7 +134,7 @@ function selectorHas(selector, re) {
 // ---------------------------------------------------------------------------
 
 /** E1 圆角直值白名单：组件文档明示的形状语义特例。 */
-const RADIUS_DIRECT_OK = new Set(['100px', '16px', '9px', '50%', '0', '0px'])
+const RADIUS_DIRECT_OK = new Set(['100px', '9px', '50%', '0', '0px'])
 /** W1 级圆角：仅特定场景允许的直值，报 warn 请人工确认。 */
 const RADIUS_DIRECT_WARN = new Set(['8px'])
 
@@ -144,7 +144,7 @@ const MASK_OK_RE = /rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0?\.4\s*\)/
 const CENSUS_PROPS = new Set(['font-size', 'line-height', 'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'gap'])
 
 const SOURCES = {
-  radius: '规范出处：SKILL.md「HTML 生成规范」圆角行 / hard-constraints §3；直值仅限组件文档明示特例（button.md 胶囊 100px、medium 16px；tab.md 指示器 9px；圆形 50%）',
+  radius: '规范出处：SKILL.md「HTML 生成规范」圆角行 / hard-constraints §3；直值仅限组件文档明示特例（button.md 胶囊 100px；tab.md 指示器 9px；圆形 50%）',
   dialogWidth: '规范出处：components/dialog.md Part B「五档响应式规则表 · 栅格与 Token 落地」——宽度写 var(--o-r-grid-N)，「全页面」写 100%，禁止写死 px',
   dialogButton: '规范出处：components/dialog.md「组合搭配 · 容器组件组合规则（宿主条款）」——操作区按钮一律 OButton（o-button 系类名）；≤600 文本按钮页脚用 o-textbtn',
   color: '规范出处：SKILL.md「HTML 生成规范」颜色行——颜色一律 var(--o-color-*) 语义 Token，禁止 #hex / rgb() 硬编码（蒙层直值 rgba(0,0,0,0.4) 例外）',

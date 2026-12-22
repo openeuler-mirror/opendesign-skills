@@ -6,6 +6,18 @@
 
 ---
 
+## 2026-12-22
+
+### 修正
+- **OButton medium 档圆角修正为全圆角（100px 胶囊型，维护者裁定）**：三档尺寸（large / medium / small）圆角统一为全圆角——此前 medium 单独记 16px 圆角矩形，与 large / small 的胶囊口径不一致。[components/button.md](components/button.md) 变体说明、布局规格、变体索引表、规格表、组件层级结构、注意事项六处同批修正；[global/hard-constraints.md](global/hard-constraints.md) §7.1 形状语义圆角清单同步（胶囊形 100px 覆盖按钮全部尺寸）；引用 button.md 的示例页同批对齐——[opendesign-card-check.html](references/examples/opendesign-card-check.html)（Footer 按钮圆角 16px → 100px，规范版本锚补记 button.md 改版日期）、[skills-list-table.html](references/examples/skills-list-table.html)、[interactive-card-demo.html](references/examples/interactive-card-demo.html) 的 medium 按钮圆角 16px → 100px。
+- **card.md 消除两处规范内部冲突**：① icon 类型「操作区按钮间距（Footer 内 gap）」由 32/32/24 分档改为固定 24px，对齐 [global/hard-constraints.md](global/hard-constraints.md) §1.1 按钮组水平间距；规则 2 的 CSS 强制约束示例 gap 12px 同步改 24px（同属 §1.1 冲突存量）。② 规则 2（Footer 操作区按钮布局与顺序）补「OCard Footer 变体例外」注——卡片 Footer 操作按钮一律 OButton medium text 变体（文末注意事项硬约束优先于变体排序，左对齐照常），消除与注意事项的排序矛盾。[opendesign-card-check.html](references/examples/opendesign-card-check.html) 同批对齐（icon footer gap 32→24、三处说明行与规格表、规范版本锚 card.md 日期更新）。
+
+### ⚠️ 破坏性
+- **E1 圆角直值白名单移除 16px**：[scripts/check-html.mjs](scripts/check-html.mjs) 的 `RADIUS_DIRECT_OK` 不再放行 16px 直值。按旧版规范生成的产物中 medium 按钮的 `border-radius: 16px` / `--btn-radius: 16px` 直值在新口径下判 E1 error，需复核改为 100px 全圆角。复核多为写法替换而非视觉返工：32px 高的 medium 按钮上，16px 恰为半高、100px 被钳制到半高，两者渲染同为胶囊形。
+- **icon 卡操作区按钮间距 32px → 24px（对齐 §1.1）**：按旧版生成的产物中 icon 卡 Footer 按钮 32px（及规则 2 CSS 示例的 12px）间距在新口径下违规，需复核改为固定 24px。
+
+---
+
 ## 2026-12-18
 
 ### 更新

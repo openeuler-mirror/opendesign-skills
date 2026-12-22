@@ -49,7 +49,7 @@ details.legend .notes li { margin-left: 18px; }
 <div class="page-head">
     <h1>OCard 卡片 · 规范验收实例</h1>
     <p>对应规范：skills/opendesign-design/components/card.md ｜ 覆盖 type（cover / full-cover / icon）× layout（horizontal / vertical）× Dark（off / on）全变体 ｜ 五档断点同页并排渲染，每帧为真实视口宽度（媒体查询按帧宽生效）。勾选工具栏开关后，每张卡片左上角显示浏览器实测 padding / 间距，可与下方规格表逐格核对。</p>
-    <p class="spec-anchor">规范版本锚：card.md 最后改版 2026-11-02 ｜ 规范改版后按此锚核对本页是否滞后、受影响的同步修；锚仅辅助检测，不自动拦截。</p>
+    <p class="spec-anchor">规范版本锚：card.md 最后改版 2026-12-22 · button.md 最后改版 2026-12-22 ｜ 规范改版后按此锚核对本页是否滞后、受影响的同步修；锚仅辅助检测，不自动拦截。</p>
 </div>
 
 <div class="toolbar">
@@ -74,13 +74,13 @@ details.legend .notes li { margin-left: 18px; }
         <li>✅ <b>裁定 B（≤600px 一律去掉操作区，2026-10-21）</b>：<b>所有类型</b>（cover / icon / full-cover）、<b>两种布局</b>（vertical / horizontal）在 340~600px 档一律不显示 Footer，卡片退化为纯展示。注意 <code>:has(.ocard__footer)</code> 在 footer 被 <code>display:none</code> 时<b>仍然命中</b>，必须显式把 Body 下内边距恢复为该档原值（12px），否则「描述底→卡底」会被压成 0。</li>
         <li>✅ <b>裁定 C（≤840px：cover + horizontal 一排只放一张，2026-10-21）</b>：601~840px 档四列卡宽仅 157px，双列宽 330px 时封面已要 241.8px、文字列被压到极限，故水平卡在该档独占一行。实现要点：flex 行里必须写 <code>flex: 0 0 100%</code>，只写 <code>width: 100%</code> 会被 flex-shrink 收缩回 (676−16)/2 = 330px，两张卡仍并排（已实测踩坑）。floor-card.md 目前只有「≤5 / >5 卡」的列数规则，缺 horizontal 专项规则，需回写。</li>
         <li>✅ <b>裁定 D（≤840px 一律去掉 icon 卡操作区，2026-10-23）</b>：<b>icon 类型</b>在 601~840px 与 340~600px 两档均不显示 Footer（比 cover 的 ≤600px 更严）。同时 icon 从本日起<b>改为按断点分档</b>（原「容器 24/32、间距不分档」口径废止），分档值见表 4a。</li>
-        <li>✅ <b>裁定 E（icon 卡间距分档，2026-10-23）</b>：icon 容器 padding 24/24/16/12/12、描述→操作区 16/12/8/无/无、按钮间距 32/32/24、图标槽 32/32/24/24/24；「图标→标题」与「标题区→描述」五档一致（12 / 8）。实现要点：<b>不要用容器统一 flex gap</b>——「标题区→描述」8 与「描述→操作区」16/12/8 两个值不同，统一 gap 会同时作用于 Header→Body 与 Body→Footer 两处、无法分别表达，须分段用 margin 直读。</li>
+        <li>✅ <b>裁定 E（icon 卡间距分档，2026-10-23）</b>：icon 容器 padding 24/24/16/12/12、描述→操作区 16/12/8/无/无、按钮间距 24（§1.1 固定值）、图标槽 32/32/24/24/24；「图标→标题」与「标题区→描述」五档一致（12 / 8）。实现要点：<b>不要用容器统一 flex gap</b>——「标题区→描述」8 与「描述→操作区」16/12/8 两个值不同，统一 gap 会同时作用于 Header→Body 与 Body→Footer 两处、无法分别表达，须分段用 margin 直读。</li>
         <li>✅ <b>裁定 F（full-cover 整卡保持图片比例，2026-10-23）</b>：full-cover 的定义是「卡片内部整个图片填充」，因此<b>整张卡片</b>遵守封面固定比例规则（规则 5）——<b>16:9（默认）或 3:1（超宽形态）</b>；<b>宽度按栅格定</b>（可跨 1~N 列），<b>高度 = 宽度 ÷ 比例</b>（<code>aspect-ratio</code> 反推），禁止内容撑高、禁止写死高度。连带修正：① 内容层（padding 28/24/24 + 标题 ≤2 行 + 描述 ≤3 行）必须在该比例高度内放得下——最窄档跨整行 312px → 16:9 高 175.5px ≥ 内容层 144px（28+32+12+48+24）；② ≤600px 两列平铺档 full-cover 必须<b>跨满整行</b>，单列 150px 只能推出 84px 高、容不下内容层；③ 旧版「full-cover 内容区（界面示意）」节点已移除（第十七轮），高度不再由内容决定。</li>
         <li>✅ <b>裁定 G（full-cover 图标与 Tag 非必选 + Tag 遵循 tag.md，2026-10-23）</b>：full-cover 内容层四类节点中<b>只有标题与正文必选</b>——图标槽非必选、标题后的 Tag 非必选。Tag 本体<b>必须调用 OTag 组件</b>（<code>.otag</code>，规格 / 变体 / 颜色全部遵循 <code>tag.md</code>：本页用 <code>fill × small</code> = 高 20px · 水平内边距 6px · 圆角 4px · tip2 12px），<b>禁止卡片自创徽标样式</b>——旧版 <code>.ocard__badge</code>（高 20px · 圆角 100px · padding 0 8px）的圆角与内边距均不符合 tag.md，已删除；位置为 Head 行内、标题之后（full-cover 整卡即图片，不适用规则 4 中 cover 类型的「右上角 absolute」口径）。三张演示卡分别演示：全要素（图标 + 标题 + Tag）/ 无图标 / 无 Tag。</li>
         <li>✅ <b>裁定 H（Light → Dark 全量 Token 翻转，2026-10-23）</b>：Dark 模式<b>不是"只反色文字"</b>，而是<b>整套 Token 的成对翻转</b>——凡 <code>:root</code> 定义过且本页被引用到的 Token，在 <code>.o-dark</code> 作用域内必须逐项覆盖为 <b>Dark 值</b>：交互态（卡片 hover 标题 <code>primary1</code>、Footer 按钮 hover <code>primary2</code> / active <code>primary3</code>）、组件自身色（图标槽底色 <code>primary1-light</code>、图标色 <code>primary1</code>、OTag fill 底色 <code>primary1</code>）、阴影全部在内。旧版只覆盖了 <code>fill2/fill3/info1/info3/shadow-2</code>，<code>primary</code> 系列未切换，导致 dark 区 hover 标题用 <b>Light 的 #002FA7 深蓝</b>压在深色卡上（对比度极低、几乎不可见）——本轮已按上游 Token 真源补齐：primary1 → rgb(73,122,248)、primary2 → rgb(42,72,158)、primary3 → rgb(29,51,120)、primary1-light → rgb(18,34,87)。此规则为<b>全局铁律</b>（hard-constraints.md §0.1），适用于所有组件。</li>
         <li>card.md <b>未规定、本页取演示值</b>的项（回写规范时需确认）：full-cover Head 行内部间距与标题→正文间距（12px）、水平图标卡结构（图标 + 文字列）、<code>--o-color-primary1-light</code> 取值（8% 品牌色浅底）、Dark 模式 fill3 / 画布底色、深色封面占位色、shadow-1（取上游 token 值）。</li>
         <li>社区 Token 口径：openEuler（radius xs/s/m/l 均为 4px，故 full-cover 外档 = 内档 = 4px；openEuler 线上页面另指定 16/8，见 card.md「圆角基准说明」）。</li>
-        <li><b>Footer 操作按钮引用 OButton 组件</b>：操作区按钮不是卡片自定义样式，而是引用 [components/button.md](../components/button.md) 的「size=medium · Variant=text」组合（card.md Footer 硬约束指定）。卡片只拥有 <code>.ocard__footer</code> 这个<b>布局槽位</b>（flex · 左对齐 · 内边距分档；按钮间距 cover 24 / icon 32→24，均随断点收紧）；按钮本体用组件命名空间 <code>.o-button .o-button--text</code>（SKILL.md L229：组件语义用 <code>o-</code> 前缀），样式独立成块，符合 floor-card.md L19「卡片不写子组件内部样式，仅引用组件规范选尺寸变体」。规格：高 32px · 水平内边距 0（text 变体专属）· 无最小宽度 · 圆角 16px · 字号 font_size-tip1 14px / 行高 line_height-tip1 22px · 无背景无边框 · Enabled 文字色 grey-14。交互：默认 info1 → hover primary2 → active primary3 → 选中 primary1；Disabled 为 grey-14 @ 40%。</li>
+        <li><b>Footer 操作按钮引用 OButton 组件</b>：操作区按钮不是卡片自定义样式，而是引用 [components/button.md](../components/button.md) 的「size=medium · Variant=text」组合（card.md Footer 硬约束指定）。卡片只拥有 <code>.ocard__footer</code> 这个<b>布局槽位</b>（flex · 左对齐 · 内边距分档；按钮间距 24px（hard-constraints §1.1 固定值））；按钮本体用组件命名空间 <code>.o-button .o-button--text</code>（SKILL.md L229：组件语义用 <code>o-</code> 前缀），样式独立成块，符合 floor-card.md L19「卡片不写子组件内部样式，仅引用组件规范选尺寸变体」。规格：高 32px · 水平内边距 0（text 变体专属）· 无最小宽度 · 圆角 100px（全圆角） · 字号 font_size-tip1 14px / 行高 line_height-tip1 22px · 无背景无边框 · Enabled 文字色 grey-14。交互：默认 info1 → hover primary2 → active primary3 → 选中 primary1；Disabled 为 grey-14 @ 40%。</li>
         <li>⚠️ <b>button.md 内部冲突点 5（text 变体 Disabled 色值）</b>：Token 表（第 161 行）写「grey-14 @ 40%、不使用单独 token」，而交互状态表（第 199 行）写「--o-color-info4」，两者值不同（40% 黑 vs #999）。本页按第 161 行 Token 表实现为 opacity .4，请裁决。</li>
         <li>封面占位图标为手写线性 SVG（与 assets/public icons/icon-图片.svg 同语义，占位用途从简）；图标卡图标同为手写线性 SVG（assets 中无功能入口语义图标）。</li>
         <li><b>卡内数据统计栏（stats-bar，card.md 规则 7 / hard-constraints §1.3 强制规则）</b>：类名固定 <code>.stats-bar</code>，禁止自创统计栏样式——字号 <code>font_size-tip1</code>（14px）· 行高 22px · 字重 400 · 颜色 <code>--o-color-info3</code> · 统计项内图标↔文字间距 8px · 统计项之间 16px · 无背景无边框；对齐两态：无评分全部左对齐，含评分（<code>.has-rating</code>）评分居左、其余统计项居右。§① 末两张卡为验收样板。本页演示取值（card.md 未定义，回写规范时需确认）：统计栏图标 16×16（icon_size_control-s）；统计栏占 Footer 同一底部槽位——Body 下归 0、「描述底→统计栏」由统计栏自身 padding 上（12px）承担（与冲突点 4 的 Footer 裁定同构）；窄卡内 flex-wrap 换行。</li>
@@ -91,7 +91,7 @@ details.legend .notes li { margin-left: 18px; }
         <tr><th>type</th><th>layout</th><th>Dark</th><th>本页示例</th></tr>
         <tr><td>cover</td><td>vertical</td><td>off</td><td>§① 单跳转卡（无操作区）/ 多交互卡（Footer 按钮）/ 禁用态按钮卡 / 长文案卡</td></tr>
         <tr><td>cover</td><td>horizontal</td><td>off</td><td>§② 封面高跟随内容列、宽 16:9 反推 · 容器 上/下/左 8、右 0</td></tr>
-        <tr><td>icon</td><td>vertical</td><td>off</td><td>§③ 容器 padding 24/24/16/12/12 · 描述→操作区 16/12/8/无/无 · 按钮间距 32/32/24</td></tr>
+        <tr><td>icon</td><td>vertical</td><td>off</td><td>§③ 容器 padding 24/24/16/12/12 · 描述→操作区 16/12/8/无/无 · 按钮间距 24（§1.1 固定值）</td></tr>
         <tr><td>icon</td><td>horizontal</td><td>off</td><td>§③ 图标 + 文字列 · 图标→文字列 12（五档一致）</td></tr>
         <tr><td>full-cover</td><td>vertical</td><td>off</td><td>§④ 浅色封面（info1/info3 文字）</td></tr>
         <tr><td>full-cover</td><td>vertical</td><td>off</td><td>§④ 深色封面（info1-inverse/info3-inverse 文字）</td></tr>
@@ -159,7 +159,7 @@ details.legend .notes li { margin-left: 18px; }
         <tr><td>图标 → 文字列（horizontal 横向排列 · 横向间距）</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
         <tr><td>标题行盒底 → 描述行盒顶</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td></tr>
         <tr><td>描述文本 → 操作区（Footer）</td><td>16</td><td>12</td><td>8</td><td><b>无操作区</b></td><td><b>无操作区</b></td></tr>
-        <tr><td>操作区按钮间距（Footer 内 gap）</td><td>32</td><td>32</td><td>24</td><td>—</td><td>—</td></tr>
+        <tr><td>操作区按钮间距（Footer 内 gap）</td><td>24</td><td>24</td><td>24</td><td>—</td><td>—</td></tr>
         <tr><td>图标槽尺寸 / 内层 SVG</td><td>32 / 24</td><td>32 / 24</td><td>24 / 18</td><td>24 / 18</td><td>24 / 18</td></tr>
         <tr><td>vertical 卡文字可用宽（卡宽 − 2 × padding）</td><td>300</td><td>245.2</td><td>210</td><td>133</td><td>126</td></tr>
     </table>
@@ -191,7 +191,7 @@ details.legend .notes li { margin-left: 18px; }
         <tr><td>全幅封面（full-cover）</td><td>阴影 shadow-2 + 封面（内层元素）scale 1.05，标题颜色不变；⛔ 禁止 scale 卡片容器</td></tr>
         <tr><td>Footer text 按钮</td><td>引用 OButton 组件（.o-button--text）· button.md「medium · text」· 默认 info1（黑）→ hover primary2 → active primary3 → 选中 primary1</td></tr>
         <tr><td>Footer text 按钮 Disabled</td><td>grey-14 @ 40%（opacity .4），不可点击（button.md 第 161 行）</td></tr>
-        <tr><td>Footer 按钮规格</td><td>高 32px · 水平内边距 0 · 圆角 16px · 字号 14px / 行高 22px · 无背景无边框</td></tr>
+        <tr><td>Footer 按钮规格</td><td>高 32px · 水平内边距 0 · 圆角 100px（全圆角） · 字号 14px / 行高 22px · 无背景无边框</td></tr>
         <tr><td>Footer 槽位（卡片自有）</td><td>flex 左对齐 · 按钮间距 24px · 内边距分档 24/16/12/12/12</td></tr>
         <tr><td>卡内数据统计栏（stats-bar）</td><td>card.md 规则 7 强制：.stats-bar · 14px / 22 / 400 · info3 · 图标↔文字 8px · 统计项间 16px · 无背景无边框 · 无评分左对齐 · 含评分评分左其余右（§① 末两张卡为验收样板）</td></tr>
         <tr><td>标题行数上限</td><td>≥841px 2 行 · ≤840px 1 行</td></tr>
@@ -386,7 +386,7 @@ a.ocard { display: flex; flex-direction: column; text-decoration: none; color: i
    ▎floor-card.md L19 硬约束：卡片不写子组件内部样式，此处独立成块，卡片只引用
    规格逐项对应 button.md：
      高 32px（medium，L36）· 水平内边距 0（text 变体专属，L132）· 无最小宽度（text 无约束，L86）
-     圆角 16px（medium 档，L66）· 字号 font_size-tip1 14px / 行高 line_height-tip1 22px（L128、L213）
+     圆角 100px（全圆角，L66）· 字号 font_size-tip1 14px / 行高 line_height-tip1 22px（L128、L213）
      Enabled 文字色 grey-14（= --o-color-info1，Light 黑 / Dark 白，L160）· 无背景无边框
      交互：默认 info1 → 悬浮 primary2 → 按下 primary3 → 选中 primary1（L192-196 Text 交互表）
      Disabled：grey-14 @ 40%（L161 Token 表）
@@ -400,7 +400,7 @@ a.ocard { display: flex; flex-direction: column; text-decoration: none; color: i
     transition: color .2s ease;
 }
 .o-button--text {
-    height: 32px; padding: 0; border-radius: 16px;
+    height: 32px; padding: 0; border-radius: 100px;
     font-size: var(--o-font_size-tip1); line-height: var(--o-line_height-tip1);
     color: var(--o-color-info1);                 /* text 变体 Enabled = grey-14（Light 黑 / Dark 白）*/
 }
@@ -542,7 +542,7 @@ a.ocard { display: flex; flex-direction: column; text-decoration: none; color: i
    源顺序注意：本块之后是分档媒体查询，同为 (0,2,0) 特异性时后写的覆盖先写的 */
 .ocard.ocard--icon { display: flex; flex-direction: column; gap: 0; padding: 24px; }
 .ocard--icon .ocard__desc { margin-top: 8px; }                             /* 标题区（图标+标题）→ 描述 8px · 五档一致 */
-.ocard--icon .ocard__footer { padding: 0; margin-top: 16px; gap: 32px; }   /* ≥1681px：描述→操作区 16 · 按钮间距 32 */
+.ocard--icon .ocard__footer { padding: 0; margin-top: 16px; gap: 24px; }   /* ≥1681px：描述→操作区 16 · 按钮间距 24（§1.1 固定） */
 /* vertical（上下排列）：图标在标题**上方**，与 cover 的 vertical 同逻辑（封面在文字上方），
    也与 card.md 组件结构树「Header → [图标] + [标题文字]」一致。图标左对齐（与文字左对齐一致）。
    header 为 column，其底 = 标题行盒底，故 __desc 的 margin-top:8px 即精确 8px（标题折行仍成立）。
@@ -575,14 +575,14 @@ a.ocard { display: flex; flex-direction: column; text-decoration: none; color: i
     .ocard--icon .ocard__icon { width: 24px; height: 24px; }
     .ocard--icon .ocard__icon svg { width: 18px; height: 18px; }
 }
-/* ── icon 分档 B：1201~1680px ── 仅「描述→操作区」16→12（padding 24、按钮间距 32 同 ≥1681 档，不重复写）*/
+/* ── icon 分档 B：1201~1680px ── 仅「描述→操作区」16→12（padding 24、按钮间距 24 同 §1.1 固定值，不重复写）*/
 @media (min-width: 1201px) and (max-width: 1680px) {
     .ocard--icon .ocard__footer { margin-top: 12px; }
 }
-/* ── icon 分档 C：841~1200px ── padding 24→16 · 描述→操作区 16→8 · 按钮间距 32→24 */
+/* ── icon 分档 C：841~1200px ── padding 24→16 · 描述→操作区 16→8（按钮间距 24 恒定） */
 @media (min-width: 841px) and (max-width: 1200px) {
     .ocard.ocard--icon { padding: 16px; }
-    .ocard--icon .ocard__footer { margin-top: 8px; gap: 24px; }
+    .ocard--icon .ocard__footer { margin-top: 8px; }
 }
 /* ── icon 分档 D：≤840px ── padding 12 · 操作区一律去掉（比 cover 的 ≤600 更严）。
    ≤600 档已由全局 .ocard__footer{display:none} 覆盖；601~840 档 cover 仍有操作区，
@@ -798,7 +798,7 @@ a.ocard { display: flex; flex-direction: column; text-decoration: none; color: i
     </section>
     <!-- ③ icon -->
     <section class="demo-sec">
-        <div class="demo-sec__t">③ icon<small>图标卡片 · 同架构（图标区 + 内容区 + 操作区可选）· 两种排列：vertical 图标在标题上方（上下排列）/ horizontal 图标在标题左侧（横向排列）· 容器 padding 24/24/16/12/12 分档 · 图标→标题 12 · 标题行盒→描述 8 · 描述→操作区 16/12/8/无/无 · 按钮间距 32/32/24 · 图标槽 32/32/24/24/24</small></div>
+        <div class="demo-sec__t">③ icon<small>图标卡片 · 同架构（图标区 + 内容区 + 操作区可选）· 两种排列：vertical 图标在标题上方（上下排列）/ horizontal 图标在标题左侧（横向排列）· 容器 padding 24/24/16/12/12 分档 · 图标→标题 12 · 标题行盒→描述 8 · 描述→操作区 16/12/8/无/无 · 按钮间距 24（§1.1 固定值） · 图标槽 32/32/24/24/24</small></div>
         <div class="ocard-row">
             <!-- icon + vertical 单跳转卡 -->
             <a class="ocard ocard--icon" href="javascript:void(0)">
