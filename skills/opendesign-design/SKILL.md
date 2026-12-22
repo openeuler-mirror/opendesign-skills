@@ -1,7 +1,7 @@
 ---
 name: opendesign-design
 description: OpenDesign HTML 页面生产指南。当需要生成符合 OpenDesign 设计规范的 HTML 页面（按钮、输入框、卡片、导航等 UI 组件）、应用设计规范（栅格/颜色/字号/间距/圆角）、搭建页面框架时使用此 skill。包含 PC/MB 双断点的变量映射硬约束（字号/行高/间距/栅格/图标尺寸的合法取值白名单），覆盖 27 个组件设计规范。生成的 HTML 遵循 opendesign-codegen 工程规范（--o-* 语义 Token、OpenDesign 组件命名、BEM、响应式 Token），可直接作为设计原型或进一步转译为 Vue SFC 生产代码。生成流程含两道硬门——落笔前的规格提取表（含弹窗尺寸选型判定）与交付前的 scripts/check-html.mjs 静态白名单校验（圆角 / 颜色 / 弹窗规格，非零退出禁止交付）。
-last_update: 2026-12-18
+last_update: 2026-12-22
 ---
 
 # Design Skill · HTML 页面生成指南

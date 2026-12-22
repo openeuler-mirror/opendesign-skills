@@ -459,7 +459,7 @@
 | 类 | 判别 | 取值规则 |
 |---|---|---|
 | **档位圆角** | 对应 `--o-radius-*`（内容圆角）/ `--o-radius_control-*`（控件圆角）档位——输入框、卡片、Tag、菜单项、下拉面板、分页页码等 | **CSS 一律写 `var(--o-radius_control-*)` / `var(--o-radius-*)`，禁止写死 px**。值随目标社区（六主题口径见下表；卡片等控件圆角取 `radius_control-*` 档——递进社区（Ascend / Mindspore）卡片即 12px）。`:root` 的档位值按目标社区口径取（g/u 口径与包产物的差异见下表说明；降级源 `opendesign-tokens/references/tokens-{社区}.md`） |
-| **形状语义圆角** | 表达固定形状而非档位——胶囊形 100px（按钮 large/small、ODropdown text 变体、OSwitch 轨道、OStep 图标容器）、Tab small 指示器 9px、carousel 指示块 3px/6px、hover 微圆角 2px（均无对应档位，为设计稿直值） | **不随社区 Token 变化**，按组件文档直值保留 |
+| **形状语义圆角** | 表达固定形状而非档位——胶囊形 100px（按钮 large/medium/small 全部尺寸、ODropdown text 变体、OSwitch 轨道、OStep 图标容器）、Tab small 指示器 9px、carousel 指示块 3px/6px、hover 微圆角 2px（均无对应档位，为设计稿直值） | **不随社区 Token 变化**，按组件文档直值保留 |
 
 **六主题圆角口径**（2026-10-30 维护者裁定，数值以 `opendesign-tokens/references/tokens-{社区}.md` 圆角表为准）：
 
