@@ -61,7 +61,7 @@ pnpx skills experimental_install
 
 | 脚手架 | 形态 | 适用场景 | 参考 |
 |--------|------|---------|------|
-| Nuxt 4 SSR | 服务端渲染 + 静态生成 | 官网、内容站、需要 SEO | [`templates/nuxt`](skills/opendesign-application/templates/nuxt) |
+| Nuxt 4 SSR / SSG | 服务端渲染 + 静态生成 | 官网、内容站、需要 SEO | [`templates/nuxt`](skills/opendesign-application/templates/nuxt) |
 | Vite + Vue 3 SPA | 单页应用 | 后台管理、工具站、不需 SSR | [`templates/vue-spa`](skills/opendesign-application/templates/vue-spa) |
 
 **参考文件**：
@@ -90,7 +90,7 @@ skills/opendesign-application/
 │   ├── project-layout.md             # 项目布局
 │   └── conventions.md                # 编码约定 + Code Review
 └── templates/
-    ├── nuxt/                          # Nuxt 4 SSR 脚手架（含项目级 AGENTS.md）
+    ├── nuxt/                          # Nuxt 4 SSR / SSG 脚手架（含项目级 AGENTS.md）
     └── vue-spa/                       # Vite + Vue 3 SPA 脚手架（含项目级 AGENTS.md）
 ```
 

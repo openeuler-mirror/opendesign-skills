@@ -115,7 +115,7 @@ app.use(router)
 // attributeLightValue / attributeDarkValue 与 Token CSS 的 data-o-theme 值对齐
 app.use(createTheme({
   cookieKey: 'opendesign-theme',
-  cookieDomain: '',
+  cookieDomain: window.location.hostname,
   attribute: 'data-o-theme',
   attributeLightValue: 'e.light',
   attributeDarkValue: 'e.dark',
@@ -187,6 +187,8 @@ export default defineNuxtConfig({
 ```
 
 > Nuxt 的 Pinia 通过 `@pinia/nuxt` 模块自动注册，无需 `app.use(createPinia())`。`@vueuse/nuxt` 同理自动注册 VueUse composables。主题初始化不在 `nuxt.config.ts`——由 `app/plugins/theme.ts` 全栈插件注册 `createTheme`（`app.vue` 的 `useHead` 设 SSR 默认 `data-o-theme`），详见 [theme-system.md](theme-system.md)。
+>
+> 组件导入：OpenDesign 组件从 `@opensig/opendesign`、`@opendesign-plus/components` 显式导入；`app/components/` 下的项目组件由 Nuxt 自动导入；自定义图标从 `#icons` 别名导入（指向 `app/icon-components/`，见 [conventions.md](conventions.md)「1.6 图标使用规范」）。
 
 ---
 
@@ -241,7 +243,7 @@ const { isPhonePad, isPhonePadSize, isPhoneSize, isPadSize, isTouchDevice, isHov
 <OButton :variant="isPhonePad ? 'text' : 'solid'" />
 ```
 
-> ⚠️ **Nuxt SSR 注意**：`useScreen()` 内部调用 `matchMedia`，SSR 时不可用。含 `useScreen()` 条件渲染的组件建议用 `<ClientOnly>` 包裹，或在 `app:mounted` 后访问检测值。
+> ⚠️ **Nuxt SSR 注意**：`useScreen()` 内部调用 `matchMedia`，SSR 时不可用。**关键内容**含 `useScreen()` 条件渲染时必须用 `<ClientOnly>` 包裹，`#fallback` 写与默认桌面一致的可读内容（不要留空），关键正文不要放到 `onMounted` 后才渲染；**非关键、允许客户端接管后才出现的部分**（如模板 `AppHeader` 的导航栏）可用 `isMounted` 分支挂载后渲染，不必 `<ClientOnly>`。纯样式变化（字号、间距、列数）优先用 SCSS mixin 与响应式 token，在静态 HTML 加 CSS 时已生效。
 
 ---
 
@@ -279,6 +281,8 @@ import { OButton } from '@opensig/opendesign'
 3. **切换主题**：点击 Header 上的 `OHeaderTheme` 主题开关（见 [theme-system.md](theme-system.md)），观察按钮颜色、背景色自动变化
 4. **检查 CSS 变量**：DevTools Elements 面板查 `--o-color-primary1` 是否有值
 5. **缩放窗口**：响应式 token（`--o-r-*`）应自动适配字号 / 间距
+6. **生产构建**：Nuxt 模板在 SSR 与 SSG 中二选一——SSR 执行 `pnpm build` 后用 `node .output/server/index.mjs` 启动并访问页面；SSG 执行 `pnpm generate` 后把 `.output/public/` 作为静态站点根目录访问（两种命令都写 `.output`，后执行的会覆盖前一种产物，产物与访问说明见 [`templates/nuxt/AGENTS.md`](../templates/nuxt/AGENTS.md) 的「项目定位」）。SPA 模板执行 `pnpm build`（内含类型检查），产物为 `dist/`，交给任意静态托管，本地预览执行 `pnpm preview`。
+7. **静态首屏与接管**（Nuxt 模板的 SSG 产物）：不运行 Nuxt 服务，用静态服务器托管 `.output/public/`，先看原始 HTML：应有页面标题、关键正文、样式链接与 `data-o-theme="e.light"`；再用浏览器打开同一地址：主题初始化与切换正常、不同视口布局正常、导航等客户端专属部分接管后出现、控制台无错误与 hydration 警告。关键正文不能靠隐藏整页或删除内容通过验证。
 
 若 `<html>` 上没有 `data-o-theme` 属性，说明主题插件未注册——检查 `createTheme` 是否在 `src/main.ts` 中 `app.use`（SPA）或 `app/plugins/theme.ts` 是否存在（Nuxt）。
 

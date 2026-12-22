@@ -456,7 +456,7 @@ const { isPhonePad, isPhonePadSize, isPhoneSize, isPadSize, isTouchDevice, isHov
 
 ### Nuxt 中使用 `<ClientOnly>`
 
-`useScreen()` 内部调用 `matchMedia`，Nuxt SSR 时不可用。含 `useScreen()` 条件渲染的组件建议用 `<ClientOnly>` 包裹：
+`useScreen()` 内部调用 `matchMedia`，Nuxt SSR 时不可用。**关键内容**含 `useScreen()` 条件渲染的组件用 `<ClientOnly>` 包裹：
 
 ```vue
 <ClientOnly>
@@ -467,6 +467,8 @@ const { isPhonePad, isPhonePadSize, isPhoneSize, isPadSize, isTouchDevice, isHov
   </template>
 </ClientOnly>
 ```
+
+> 非关键、允许客户端接管后才出现的部分（如模板 `AppHeader` 的导航栏）可用 `isMounted` 分支挂载后渲染，不必 `<ClientOnly>`——服务端与客户端首帧都渲染空，`onMounted` 后才出现，同样不会 hydration 不匹配。
 
 ---
 

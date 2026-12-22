@@ -1,4 +1,4 @@
-# AGENTS.md — Nuxt 4 SSR 脚手架
+# AGENTS.md — Nuxt 4 SSR / SSG 脚手架
 
 本文件为 AI 编码工具（及不熟悉代码的设计师）在此项目中工作时提供 **Nuxt 专属约束、组件拆分规范、公共抽象模式与项目级操作指导**。样式硬规则、token 用法、mixin 详细说明、主题系统完整集成、反模式清单等通用规范已由 **opendesign-application skill** 覆盖，此处不再重复——遇到具体问题按下方「查阅指引」定位。
 
@@ -6,7 +6,22 @@
 
 ## 项目定位
 
-这是一个基于 **Nuxt 4 + Vue 3 + Pinia** 的 SSR（服务端渲染）脚手架，集成了 OpenDesign 设计系统。有 SSR/hydration，适合官网、内容站、需要 SEO 的场景。
+这是一个基于 **Nuxt 4 + Vue 3 + Pinia** 的脚手架，集成了 OpenDesign 设计系统，同时支持 SSR（服务端渲染）与 SSG（静态站点生成）两种生产方式。两种方式共用同一套页面、组件、主题与样式，按部署目标选择构建命令。
+
+| 方式 | 适用场景 | 构建命令 | 产物 | 访问方式 |
+|------|---------|---------|------|---------|
+| SSR | 需要运行时服务端渲染、按请求返回页面 | `pnpm build` | `.output/server/index.mjs` 与 `.output/public/` | 在有 Node 运行时的服务器执行 `node .output/server/index.mjs`（可用 `PORT` / `HOST` 指定监听地址） |
+| SSG | 纯静态托管（对象存储、CDN、静态服务器） | `pnpm generate` | `.output/public/`（预渲染 HTML 与 `_nuxt/` 静态资源） | 把 `.output/public/` 作为静态站点根目录托管 |
+
+> 首次使用先执行 `pnpm install`；新增或修改 SVG 图标后先执行 `pnpm gen:icon`。Node 版本需满足 Nuxt 4.7.1 的要求（`^22.22.3 || ^24.15.0 || >=26.0.0`）。常用命令：`pnpm dev`（开发）、`pnpm gen:icon`（生成图标组件）、`pnpm build`（SSR）、`pnpm generate`（SSG）、`pnpm preview`（本地预览构建产物）。
+>
+> pnpm 11 默认不执行依赖的构建脚本，干净安装遇到 `ERR_PNPM_IGNORED_BUILDS` 报错时，先核对报错列出的依赖（本模板常见 `esbuild`、`@parcel/watcher`、`vue-demi`）是否为可信的已知包，再执行 `pnpm approve-builds` 批准确认可信的依赖并重新安装——逐个核对后批准，不无条件全批，来路不明的构建脚本不应放行。
+>
+> 两种构建都写 `.output`，后执行的会覆盖前一种产物；需要同时保留 SSR 与 SSG 时分开构建与发布。
+>
+> SSG 按路由生成 `index.html`（如 `about/index.html`）。静态托管需开启目录索引（或把 `/about` 重写到 `/about/index.html`）；访问不存在的路径时应返回真正的 404（产物含 `404.html`），不要把未知路径回退成返回 200 的首页。
+>
+> **首屏与客户端接管**：SSG 生成的页面 HTML 已包含预渲染正文、标题、样式链接与 `data-o-theme="e.light"`（仅服务端 `useHead` 输出，客户端不再写该属性，避免 hydration 时覆盖 `createTheme` 的初始化结果）；`AppHeader` 在 `onMounted` 后按断点挂载，所以原始 HTML 里没有导航栏，客户端接管后出现——主内容不能依赖导航栏，关键正文必须留在页面组件里，不能放到 `onMounted` 后或空 `#fallback` 的 `<ClientOnly>` 中。浏览器接管时 `plugins/theme.ts` 的 `createTheme` 在 Nuxt 插件初始化阶段（hydration 前）读取主题 cookie，没有 cookie 跟随系统 `prefers-color-scheme` 切换 `data-o-theme`（服务端输出的 `e.light` 与客户端首帧可能不同步，属已知边界）；主题切换只改属性与 token，不得隐藏正文。CSS 响应式（响应式 token、`@include respond`）在静态 HTML 里就生效；`useScreen()` 条件渲染放 `<ClientOnly>` 且 `#fallback` 给可读的默认布局。gen:icon 默认 `renderOnServer: false` 的图标在客户端接管后出现，关键图标要出现在原始 HTML 时在 `icons/icon.config.ts` 设 `renderOnServer: true`。
 
 > ⚠️ **SSR 项目比 SPA 多一层复杂度**：服务端无法访问 `window` / `matchMedia` / `localStorage`，必须遵守 SSR 安全守卫。违反会导致 hydration 不匹配或服务端报错。
 
@@ -27,13 +42,13 @@
 | 图标生成 | @opensig/open-scripts gen:icon | 手写 SVG 内联 / 其他图标方案 |
 | 工具库 | @vueuse/nuxt（自动导入 composables） | 手写替代 VueUse 已有功能 |
 
-> Nuxt 自动注册 Pinia、自动导入 VueUse composables、自动导入 `components/` 下的组件。**不要手动 `app.use(createPinia())` 或手动 import 组件**。
+> Nuxt 自动注册 Pinia、自动导入 VueUse composables、自动导入 `app/components/` 下的项目组件。**不要手动 `app.use(createPinia())`**。`app/components/` 下的项目组件不要手动 import；OpenDesign 组件（`@opensig/opendesign`、`@opendesign-plus/components`）与 `#icons` 图标组件仍需显式 import，模板中的页面与组件已按此写法示范。
 
 ### 1.2 入口/配置文件职责划分
 
 | 文件 | 职责 | 严禁做的事 |
 |------|------|-----------|
-| `nuxt.config.ts` | 模块注册 + css 数组（样式引入顺序） + vite 配置 + `#icons` 别名 | 不在此写业务逻辑、不在此注册全局组件 |
+| `nuxt.config.ts` | 模块注册 + css 数组（样式引入顺序） + vite 配置 + `#icons` 别名 + Nitro 生产构建依赖别名适配 | 不在此写业务逻辑、不在此注册全局组件 |
 | `app/app.vue` | 应用入口编排（OPlusConfigProvider + NuxtLayout + NuxtPage）+ SSR 主题默认值（useHead） | 不在此写骨架、不在此写楼层内容、不在此做数据请求 |
 | `app/layouts/default.vue` | 页面骨架（AppHeader + slot + AppFooter） | 不在此写楼层内容、不在此做数据请求 |
 | `app/pages/*.vue` | 页面楼层内容编排 | 不在此写骨架结构 |
@@ -55,7 +70,7 @@
 
 ## 二、SSR 安全守卫（Nuxt 专属红线）
 
-> 以下为 Nuxt SSR 专属约束，SPA 项目无此问题。完整主题系统集成（含 hydration 原理、默认 light 模式）详见 opendesign-application skill → theme-system。
+> 以下为 Nuxt SSR 专属约束，SPA 项目无此问题。完整主题系统集成（含 hydration 原理、SSR 默认主题与客户端初始化）详见 opendesign-application skill → theme-system。
 
 ### 2.1 服务端不可用的 API
 
@@ -72,13 +87,13 @@
 > 详细原理与代码示例见 opendesign-application skill → theme-system 的「Nuxt hydration 处理」章节，以及 conventions 的 Code Review 检查清单「主题系统 / Nuxt `<ClientOnly>`」条目。
 
 核心规则：
-- **不在 `app:mounted` 前改 store 状态**——SSR HTML 与客户端不一致时触发 hydration 警告（当前默认 light，SSR 与客户端一致，此问题已避免）
-- **含 `useScreen()` 条件渲染必须 `<ClientOnly>` 包裹**——服务端无 `matchMedia`，默认值与客户端不同。
-- **主题默认 light**——每次刷新回到 light，SSR 与客户端初始状态一致
+- **不在 `app:mounted` 前改 store 状态**——SSR HTML 与客户端不一致时触发 hydration 警告（业务 store 保持两端默认值一致即可；主题属性不在此列，见下条）
+- **关键内容的 `useScreen()` 条件渲染必须 `<ClientOnly>` 包裹**——服务端无 `matchMedia`，默认值与客户端可能不同；非关键、允许挂载后才出现的部分可用 `isMounted` 分支（见 2.3）。
+- **SSR 默认主题是 `e.light`，客户端在插件初始化阶段读 cookie 或系统偏好**——`app.vue` 的 `useHead` 只在 `import.meta.server` 时输出 SSR HTML 的 `data-o-theme="e.light"`；客户端 `createTheme` 在 Nuxt 插件初始化阶段（hydration 前）读 cookie，无 cookie 时跟随系统 `prefers-color-scheme`，可能把属性设为 `e.dark`——服务端输出与客户端首帧可能不同步，属已知边界。不要在客户端也用 `useHead` 写 `data-o-theme`（hydration 会把客户端属性重置回 `e.light`）。正文与组件在两种主题下都必须可见，不要用隐藏页面来避免切换。
 
 ### 2.3 `<ClientOnly>` 使用规范
 
-凡含 `useScreen()` 条件渲染（`v-if="isPhonePadSize"` 等）的组件，**必须**用 `<ClientOnly>` 包裹。完整示例见 opendesign-application skill → styles-infrastructure 的「Nuxt 中使用 `<ClientOnly>`」章节。
+**关键内容**含 `useScreen()` 条件渲染（`v-if="isPhonePadSize"` 等）时**必须**用 `<ClientOnly>` 包裹；非关键、允许客户端接管后才出现的部分（如本项目 `AppHeader` 的导航栏）可用 `isMounted` 分支——服务端与客户端首帧都渲染空，`onMounted` 后才出现，同样不会 hydration 不匹配。完整示例见 opendesign-application skill → styles-infrastructure 的「Nuxt 中使用 `<ClientOnly>`」章节。
 
 > `#fallback` 是 SSR 渲染的内容——应与服务端默认值一致（通常是桌面端布局），不是空白。
 
@@ -393,7 +408,7 @@ export const useXxxStore = defineStore('xxx', () => {
 **规范**：
 - 仅用 Composition API 风格（setup store），不用 Options API 风格
 - 命名 = `use` + 语义 + `Store`
-- 主题默认 light 模式
+- 主题默认值由 `createTheme` 管理（SSR 固定 `e.light`，客户端读 cookie 或系统偏好）
 - 若业务需要持久化偏好，可自行接入 `useCookie`（Nuxt）或 localStorage（仅客户端）
 - store 之间可互相调用：`const userStore = useUserStore()`
 - 涉及客户端专属逻辑（如 `matchMedia`）的更新，必须在 `app:mounted` 之后执行
@@ -529,7 +544,7 @@ import { AppIconSun, AppIconMoon } from '#icons'
 </style>
 ```
 
-> Nuxt 自动导入意味着：`ref`、`computed`、`watch`、`onMounted`、`defineProps`、`defineEmits`、`useThemeStore`、`useScreen` 等无需 `import` 语句。手动 import 也可以，但不必要。
+> Nuxt 自动导入意味着：`ref`、`computed`、`watch`、`onMounted`、`defineProps`、`defineEmits` 等 Vue API 与 `@vueuse/nuxt` 的 composables 无需 `import` 语句；`useTheme`（`@opendesign-plus/composables`）与 `useScreen`（`@opensig/opendesign` 或 `@opendesign-plus/composables`）仍需显式 import。
 
 ### 8.3 样式硬规则与反模式
 
@@ -537,17 +552,17 @@ import { AppIconSun, AppIconMoon } from '#icons'
 > 常见反模式与违规修正见同一 skill → conventions 的「常见违规示例与修正」及「Code Review 检查清单」。
 
 Nuxt 专属补充：
-- 含 `useScreen()` 条件渲染必须 `<ClientOnly>` 包裹（见本章 2.3）
-- 主题默认 light 模式
-- 手动 import 组件是反模式——Nuxt 自动导入
+- 关键内容的 `useScreen()` 条件渲染必须 `<ClientOnly>` 包裹，非关键、允许挂载后才出现的部分可用 `isMounted` 分支（见本章 2.3）
+- 手动 import `app/components/` 下的项目组件是反模式——Nuxt 自动导入；OpenDesign 包组件与 `#icons` 图标组件仍需显式 import
 - `app.use(createPinia())` 是反模式——`@pinia/nuxt` 模块已自动注册
 - 在 `app:mounted` 前改 store 状态是反模式——会导致 hydration 不匹配
+- 主题由 `createTheme` 与 `useTheme()` 管理，SSR 默认 `e.light`、客户端读 cookie 或系统偏好，不手写主题状态
 
 ### 8.4 响应式策略优先级
 
 > CSS vs JS 层面的响应式分工详见 opendesign-application skill → styles-infrastructure 的「`useScreen()` 运行时响应式检测」章节。
 
-Nuxt 专属补充：JS 层面（`useScreen()` + `v-if`）的条件渲染**必须**加 `<ClientOnly>`。
+Nuxt 专属补充：JS 层面（`useScreen()` + `v-if`）的条件渲染，关键内容**必须**加 `<ClientOnly>`，非关键、允许挂载后才出现的部分可用 `isMounted` 分支（见 2.3）。
 
 ### 8.5 表单宽度管理
 
@@ -557,7 +572,7 @@ Nuxt 专属补充：JS 层面（`useScreen()` + `v-if`）的条件渲染**必须
 
 > 完整主题系统集成（createTheme 插件、OHeaderTheme 组件）见 opendesign-application skill → theme-system。
 
-主题由 `plugins/theme.ts` 中的 `createTheme` 插件管理（`@opendesign-plus/composables`），SSR 时提供 inject 符号，客户端自动设置 `data-o-theme` 属性。SSR 时由 `app.vue` 的 `useHead` 设置默认值 `'e.light'`。组件中使用 `useTheme()` 获取主题状态和切换方法。`OHeaderTheme` 组件提供 UI 开关。
+主题由 `plugins/theme.ts` 中的 `createTheme` 插件管理（`@opendesign-plus/composables`），SSR 时提供 inject 符号，客户端自动设置 `data-o-theme` 属性。SSR 时由 `app.vue` 的 `useHead` 仅在 `import.meta.server` 时输出默认值 `'e.light'`（客户端不写该属性，避免 hydration 覆盖 `createTheme` 的初始化结果）。组件中使用 `useTheme()` 获取主题状态和切换方法。`OHeaderTheme` 组件提供 UI 开关。`createTheme` 的 `cookieDomain` 传当前站点主机名（`window.location.hostname`）或父域，不能传空串（空串会告警且主题 cookie 不落盘）。
 
 改社区时需同步修改：
 1. `nuxt.config.ts` 的 token CSS 引入
@@ -597,7 +612,7 @@ Nuxt 提供内置数据获取 composables，**不自造**：
 
 | 文件 | 作用 |
 |------|------|
-| `nuxt.config.ts` | 模块注册 + 样式引入顺序 + SCSS 全局注入 + `#icons` 别名 |
+| `nuxt.config.ts` | 模块注册 + 样式引入顺序 + SCSS 全局注入 + `#icons` 别名 + Nitro 生产构建依赖别名适配 |
 | `plugins/theme.ts` | createTheme 主题插件（SSR + 客户端） |
 | `plugins/opendesign-plus.ts` | v-analytics 埋点指令注册（no-op） |
 | `data/nav.ts` | OHeader 导航数据 |
@@ -631,4 +646,4 @@ Nuxt 提供内置数据获取 composables，**不自造**：
 
 ---
 
-**最后更新**：2026-08-10（集成 @opendesign-plus/components OHeader/OFooter + createTheme 主题管理）
+**最后更新**：2026-12-22（补首屏与客户端接管说明、主题初始化真实行为、模板命令与组件导入边界；同步首次安装构建脚本批准说明与响应式渲染两形态）

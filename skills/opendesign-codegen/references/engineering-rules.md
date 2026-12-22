@@ -35,6 +35,7 @@ AI 直接生成的 Vue + OpenDesign 代码应满足的工程子集，与具体�
 - 单文件组件不超过 ~400 行，过大拆子组件（`components/` 子目录）。
 - `v-for` 必须有语义化 `:key`（禁用 index）；同一元素不同时用 `v-if`+`v-for`。
 - 不在 `setup` 顶层直接访问 `window`/`document`（SSR 安全）；浏览器 API 放 `onMounted` 或客户端判断里。
+- 静态站点/SSR 首屏：关键正文和标题直接写在模板里，不放到 `onMounted` 后才渲染；`useScreen()` 条件渲染放 `<ClientOnly>` 且 `#fallback` 给可读的默认布局；主题切换只改 `data-o-theme` 与 token，不隐藏正文。
 
 ---
 
