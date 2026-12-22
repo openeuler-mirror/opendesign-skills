@@ -190,7 +190,7 @@
 
 ### 外部 skill 锁定
 
-`skills-lock.json` 锁定从 GitHub 安装的 15 个外部 skill（来源：`antfu/skills`、`anthropics/skills`、`vuejs-ai/skills`），包含 `source` / `sourceType` / `skillPath` / `computedHash` 四个字段。新增或升级外部 skill 用：
+`skills-lock.json` 锁定从 GitHub 安装的 15 个外部 skill（来源：`antfu/skills`、`anthropics/skills`、`vuejs-ai/skills`、`vueuse/skills`、`vercel-labs/agent-skills`），每个 skill 记录 `source` / `sourceType` / `skillPath` / `commit` / `computedHash` 五个字段（`commit` 为安装时上游仓库的提交哈希）。新增或升级外部 skill 用：
 
 ```bash
 pnpx skills@latest add xxx -p   # 新增外部 skill，自动写入 skills-lock.json
@@ -362,4 +362,4 @@ A: Windows 创建符号链接需满足以下任一条件：① 启用开发者�
 
 ---
 
-**最后更新**：2026-07-07
+**最后更新**：2026-12-22
