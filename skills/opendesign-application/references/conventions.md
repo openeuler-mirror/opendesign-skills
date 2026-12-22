@@ -94,7 +94,9 @@ CSS Reset → Token CSS → 鸿蒙字体 → 组件库样式 → 项目全局样
 **禁止内联 `<svg>` 标签**。图标来源分两类：
 
 1. **组件库内置图标**（OIconSun、OIconMoon 等）——已有对应图标时优先使用
-2. **项目自定义图标**——通过 `gen:icon` 命令生成 SVG 组件，并在项目中配置导出别名，业务代码按项目约定的别名路径导入即可
+2. **项目自定义图标**——通过 `gen:icon` 命令生成 SVG 组件，并在项目中配置导出别名，业务代码按项目约定的别名路径导入
+
+`gen:icon` 适用于使用和不使用 OpenDesign 组件库的项目，只依赖 `@opensig/open-scripts`，不要求安装 `@opensig/opendesign`。模板项目的实际配置：Nuxt 模板输出到 `app/icon-components/`、Vue SPA 模板输出到 `src/icon-components/`，两者都在配置里把 `#icons` 别名指向该目录，组件名前缀为 `AppIcon`；其他项目按自己的 `icon.config.ts` 的 `output` 与 `prefix` 配置别名或相对路径导入。
 
 ```vue
 <!-- ✅ 正确：组件库内置图标 -->
@@ -105,12 +107,12 @@ import { OIconSun } from '@opensig/opendesign'
   <OIconSun />
 </template>
 
-<!-- ✅ 正确：项目自定义图标（导入路径取决于项目的 gen:icon 配置） -->
+<!-- ✅ 正确：项目自定义图标（模板项目通过 #icons 导入 app/icon-components/） -->
 <script setup lang="ts">
-import { IconSearch } from '@/icons'  // 项目自行配置别名与导出路径
+import { AppIconSearch } from '#icons'
 </script>
 <template>
-  <IconSearch class="my-icon" />
+  <AppIconSearch class="my-icon" />
 </template>
 
 <!-- ❌ 错误：内联 SVG -->
@@ -121,7 +123,7 @@ import { IconSearch } from '@/icons'  // 项目自行配置别名与导出路径
 </template>
 ```
 
-`gen:icon` 的使用方式与配置详见 **opendesign-scripts** skill。
+不使用模板的项目按自己的别名或相对路径导入生成目录（如 `import { SiteIconSearch } from '~/icon-components'`）。`gen:icon` 的目录分类、命名与配置项详见 **opendesign-scripts** skill 的 `references/gen-icon.md`。
 
 ---
 
@@ -230,7 +232,7 @@ code review 时遇到 OpenDesign 相关调用，按下表逐项检视：
 | hover | `@include hover`（安全 hover）/ `@include hoverable` | 裸 `:hover` / 裸 `@media (hover: hover)` |
 | 响应式字号 | `@include h*`（引用 `--o-r-font_size-*`） | 硬编码字号 + 手写 media query |
 | 运行时响应式 | `useScreen()` composable | 裸 `window.matchMedia` / 裸 `window.innerWidth` |
-| Nuxt `<ClientOnly>` | 含 `useScreen()` 条件渲染的部分用 `<ClientOnly>` 包裹 | Nuxt 中含 `v-if="isPhonePadSize"` 无 `<ClientOnly>` 导致 hydration 不匹配 |
+| Nuxt `<ClientOnly>` | **关键内容**的 `useScreen()` 条件渲染用 `<ClientOnly>` 包裹且 `#fallback` 可读；非关键、允许客户端接管后才出现的部分可用 `isMounted` 分支挂载后渲染（模板 `AppHeader` 即此形态） | 关键内容含 `useScreen()` 条件渲染无 `<ClientOnly>` 导致 hydration 不匹配 |
 | mixin vs useScreen 分工 | CSS 层面样式变化用 SCSS mixin（`respond` / `hover`）；仅 DOM 结构确实不同时用 `useScreen()` + `v-if` | 纯样式变化（字号/间距/布局列数）却用 `useScreen()` + `:style` / `:class` 代替 mixin |
 
 ### 3.5 工程化
@@ -242,7 +244,16 @@ code review 时遇到 OpenDesign 相关调用，按下表逐项检视：
 | `<script setup lang="ts">` | 是 | Options API 或非 TS |
 | BEM 命名 | `.block__element--modifier` | 非规范命名 |
 | 嵌套深度 | ≤ 3 层 | 过深嵌套 |
-| gen:icon 产物目录 | `icon-components/` 纳入 `.gitignore`，不手动编辑或提交 | 手动编辑 `icon-components/` 下文件；目录未纳入 `.gitignore` |
+| gen:icon 产物目录 | Nuxt 模板的 `app/icon-components/`、SPA 模板的 `src/icon-components/` 纳入 `.gitignore`，不手动编辑或提交 | 手动编辑 `icon-components/` 下文件；目录未纳入 `.gitignore` |
+
+### 3.6 静态首屏与客户端接管
+
+| 检视项 | 合规 | 违规信号 |
+| --- | --- | --- |
+| 关键正文在原始 HTML | 页面标题、正文在预渲染 HTML 中（SSG 可用静态服务直访确认） | 正文只在 `onMounted` 后或空 `#fallback` 的 `<ClientOnly>` 中出现 |
+| 主题默认值与切换 | SSR HTML 固定 `data-o-theme="e.light"`，客户端 `createTheme` 读 cookie 或系统偏好后接管，切换走 `useTheme()` / `OHeaderTheme` | 隐藏整页或正文避免主题切换；直接改 `data-o-theme` |
+| 响应式分工 | CSS 层用响应式 token 与 `@include respond`；DOM 结构不同才用 `useScreen()` + `v-if`——关键内容包 `<ClientOnly>` 且 `#fallback` 可读，非关键、允许挂载后才出现的部分可用 `isMounted` 分支（模板 `AppHeader` 形态） | 把整页放 `<ClientOnly>`；关键内容的 `useScreen()` 条件渲染无 `<ClientOnly>` 或 `#fallback` 不可读 |
+| 浏览器验证 | 静态托管下主题初始化与切换、多视口布局、首屏接管正常，控制台无错误与 hydration 警告 | 只用开发服务器或构建退出码判定通过 |
 
 ---
 
@@ -327,6 +338,8 @@ const { isPhonePadSize, isPhonePad } = useScreen()
   </template>
 </ClientOnly>
 ```
+
+> 该示例针对关键内容。非关键、允许客户端接管后才出现的部分（如模板 `AppHeader` 的导航栏）可用 `isMounted` 分支：服务端与客户端首帧都渲染空，`onMounted` 后才出现，同样不会 hydration 不匹配。
 
 ### 4.7 字号与行高未成对
 

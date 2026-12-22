@@ -133,12 +133,12 @@ nuxt/
 
 | 场景 | 推荐 | 原因 |
 |------|------|------|
-| 官网、内容站、博客 | Nuxt | SEO 需求 + 静态生成（`nuxt generate`） |
+| 官网、内容站、博客 | Nuxt | SEO 需求 + 静态生成（`pnpm generate`，产物 `.output/public/`）或 SSR（`pnpm build`） |
 | 需要服务端渲染动态内容 | Nuxt | SSR + 数据获取 |
 | 后台管理系统 | Vite SPA | 不需 SEO，SPA 体验更流畅 |
 | 内部工具站、控制台 | Vite SPA | 部署简单，单静态资源 |
 | 已有 vue-router 项目改造 | Vite SPA | 迁移成本低，不引入 Nuxt 路由约定 |
-| 需要全静态部署（CDN） | Nuxt（`nuxt generate`）或 Vite SPA | 两者均可，Nuxt 静态化更彻底 |
+| 需要全静态部署（CDN） | Nuxt（`pnpm generate`）或 Vite SPA | 两者均可，Nuxt 静态化更彻底 |
 
 > 若不需要 SSR/SSG，**优先选 Vite SPA**——集成更简单（无 hydration 问题、无 SSR 安全守卫）。只有明确需要 SEO 或服务端渲染时才上 Nuxt。
 

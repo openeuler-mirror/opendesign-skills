@@ -28,7 +28,8 @@ app.use(router)
 // attributeLightValue / attributeDarkValue 与 Token CSS 的 data-o-theme 值对齐
 app.use(createTheme({
   cookieKey: 'opendesign-theme',
-  cookieDomain: '',
+  // 主题 cookie 域：传当前站点主机名（或父域如 .example.com），空串会触发控制台告警且不落盘
+  cookieDomain: window.location.hostname,
   attribute: 'data-o-theme',
   attributeLightValue: 'e.light',
   attributeDarkValue: 'e.dark',

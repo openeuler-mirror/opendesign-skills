@@ -28,6 +28,16 @@ export default defineNuxtConfig({
     // 5. 项目全局样式（可在上述基础上覆盖）
     '~/assets/styles/global.scss',
   ],
+  nitro: {
+    externals: {
+      // element-plus 把 @popperjs/core 声明为 @sxzz/popperjs-es 的 npm 别名，
+      // Nitro 追踪依赖时按真实包名输出到 .output/server/node_modules，
+      // 这里补回别名链接，避免生产服务解析 @popperjs/core 失败。
+      traceAlias: {
+        '@sxzz/popperjs-es': '@popperjs/core',
+      },
+    },
+  },
   vite: {
     optimizeDeps: {
       include: ['@opensig/opendesign', '@opendesign-plus/components'],

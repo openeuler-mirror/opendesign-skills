@@ -6,7 +6,7 @@
 
 `gen:icon` 命令将设计师提供的 SVG 图标文件，按类型（fill/stroke/color）分类处理，通过 SVGO 优化后自动生成可直接 import 使用的 Vue 单文件组件（`.vue`）。
 
-**适用场景**：组件库开发和业务项目均可使用。组件库用于生成内置图标组件；业务项目用于管理设计稿中的自定义图标。
+**适用场景**：组件库开发和业务项目均可使用，业务项目不要求使用 OpenDesign 组件库或设计系统（只安装 `@opensig/open-scripts` 即可）。组件库用于生成内置图标组件；业务项目用于管理设计稿中的自定义图标。
 
 **SVG 资源从设计稿到代码的工作流**：
 1. **优先通过 MCP 获取**：如果设计工具（Pixso/Figma 等）提供了 MCP（Model Context Protocol）能力，应优先调用其 MCP 接口批量导出 SVG 资源
@@ -248,7 +248,9 @@ export default {
 import { OIconArrowRight, OIconClose } from '@opensig/opendesign';
 
 // 方式 2：通过路径别名导入（业务项目自定义图标，需在 vite.config / tsconfig 中配置别名）
-import { OIconCustom } from '@/icon-components';
+// OpenDesign 脚手架模板：Nuxt 输出到 app/icon-components/、Vue SPA 输出到 src/icon-components/，
+// 两者都在配置里把 #icons 指向生成目录，组件名前缀为 AppIcon
+import { AppIconSearch } from '#icons';
 
 // 方式 3：相对路径导入
 import { OIconCustom } from '../icon-components';

@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-12-22
+
+### 更新
+- `references/gen-icon.md` 补「适用场景」说明：gen:icon 不要求项目使用 OpenDesign 组件库或设计系统，只依赖 `@opensig/open-scripts`。
+- `references/gen-icon.md`「图标组件的导入方式」补 OpenDesign 脚手架模板的实际路径与别名：Nuxt 输出到 `app/icon-components/`、Vue SPA 输出到 `src/icon-components/`，均通过 `#icons` 导入 `AppIcon*` 组件。
+- `SKILL.md` frontmatter `last_update` → 2026-12-22。
+
+---
+
 ## 2026-07-06
 
 ### 更新

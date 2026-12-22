@@ -6,6 +6,36 @@
 
 ---
 
+## 2026-12-22
+
+### 更新
+- 补 Nuxt 模板的静态站点与首屏接管说明（`SKILL.md` 新增节）：组件显式导入与自动导入边界、样式引入顺序与产物、SSR 默认主题 `e.light` 与客户端 `createTheme` 读取 cookie / 系统偏好、浏览器专属逻辑与 `useScreen()` / `<ClientOnly>`、响应式 CSS 与 JS 分工、首屏接管验收（原始 HTML + 浏览器）。
+- 修正模板与文档中「主题每次刷新回到 light」的表述：SSR HTML 固定 `data-o-theme="e.light"`，客户端初始化无 cookie 时跟随系统 `prefers-color-scheme`，可能切到 `e.dark`；主题切换只改属性与 token，不得隐藏正文（`templates/nuxt/AGENTS.md`、`theme-system.md`）。
+- `templates/nuxt/AGENTS.md` 补常用命令（`pnpm dev` / `pnpm gen:icon` / `pnpm build` / `pnpm generate` / `pnpm preview`）、两种构建覆盖 `.output` 的提醒与首屏/接管说明；明确 OpenDesign 组件与 `#icons` 图标需显式 import，Nuxt 自动导入只覆盖 `app/components/` 项目组件。
+- 修复模板主题 cookie 域配置：`createTheme` 的 `cookieDomain` 由空串改为当前站点主机名（`window.location.hostname`，SPA 直接取，Nuxt 加 `typeof window` 守卫），消除控制台告警并使主题选择刷新后保持；`theme-system.md`、`getting-started.md` 与 `templates/nuxt/AGENTS.md` 同步说明 `cookieDomain` 不能传空串。
+- 修复 Nuxt 模板主题初始化被 hydration 覆盖：`app.vue` 的 `useHead` 仅在 `import.meta.server` 时输出 `data-o-theme="e.light"`，客户端交给 `createTheme` 按 cookie/系统偏好接管；`SKILL.md`、`theme-system.md` 与 `templates/nuxt/AGENTS.md` 同步说明并补常见坑。
+- `getting-started.md` 验证步骤补静态首屏与浏览器接管检查；`conventions.md` 1.6 图标规范对齐模板实际路径与 `#icons` 别名，并说明 gen:icon 适用于使用与不使用 OpenDesign 组件库的项目；Code Review 清单新增「静态首屏与客户端接管」一节。
+- `project-layout.md` 全静态部署命令统一写 `pnpm generate`。
+- 补齐 Nuxt 模板缺失的 `pnpm-lock.yaml`，与 `package.json` 同步（`pnpm install --frozen-lockfile` 校验通过）。
+- 两套模板的 AGENTS.md 补首次安装说明：pnpm 11 默认不执行依赖构建脚本，干净安装遇 `ERR_PNPM_IGNORED_BUILDS` 时核对报错列出的依赖，确认可信后用 `pnpm approve-builds` 批准并重装，不无条件全批。
+- `SKILL.md` frontmatter `last_update` → 2026-12-22。
+
+### 修正
+- 起手式与 getting-started「生产构建」步骤把 Nuxt 的 SSR/SSG 命令当成两套模板的通用步骤——现明确「SSR/SSG 二选一」仅适用 Nuxt 模板；SPA 模板独立给出构建说明（`pnpm build` 产 `dist/`、`pnpm preview` 预览），「静态首屏与接管」验证步骤标注为 Nuxt SSG 产物专属；起手式第 4 步只保留构建方式选择与章节指引，命令产物细节收敛到「Nuxt 模板的静态站点与首屏接管」节。
+- 主题初始化时序两侧口径矛盾——统一为：`createTheme` 在 Nuxt 插件初始化阶段（hydration 前）读 cookie / 系统偏好，服务端输出的 `e.light` 与客户端首帧可能不同步属已知边界，模板用 `import.meta.server` 输出避免客户端 `useHead` 覆盖（`SKILL.md`、`theme-system.md`、`templates/nuxt/AGENTS.md`）。
+- 响应式硬规则「`useScreen()` 条件渲染必须 `<ClientOnly>`」与模板自身 `AppHeader` 的 `isMounted` 分支矛盾——现区分两形态：关键内容用 `<ClientOnly>`＋可读 `#fallback`，非关键、允许挂载后才出现的部分可用 `isMounted` 分支，模板 `AppHeader` 为合法示范（`SKILL.md`、`conventions.md`、`getting-started.md`、`styles-infrastructure.md`、`templates/nuxt/AGENTS.md`）。
+
+---
+
+## 2026-12-21
+
+### 更新
+- Nuxt 脚手架声明下限由 `nuxt ^4.4.8` 升到 `^4.7.1`（对齐当时 npm `latest` 稳定版 4.7.1）；`nuxt.config.ts` 增加 Nitro `externals.traceAlias` 适配：element-plus 把 `@popperjs/core` 声明为 `@sxzz/popperjs-es` 的 npm 别名，Nitro 产物按真实包名输出，不补别名链接时生产 SSR 服务解析失败返回 500。
+- 补全 Nuxt 脚手架的 SSR / SSG 双构建说明：`pnpm build` 产物 `.output/server/index.mjs` 由 Node 启动，`pnpm generate` 产物 `.output/public/` 交静态托管；模板 AGENTS.md「项目定位」、本 skill 起手式、getting-started.md 验证步骤与 project-layout.md 选型表同步说明，并注明 Node 要求（`^22.22.3 || ^24.15.0 || >=26.0.0`）。
+- `SKILL.md` frontmatter `last_update` → 2026-12-21。
+
+---
+
 ## 2026-11-28
 
 ### 修正

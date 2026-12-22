@@ -1,7 +1,7 @@
 ---
 name: opendesign-codegen
 description: OpenDesign 代码直出指南。当设计师（尤其各社区体验/设计团队）让 AI 工具把需求/设计意图直接做成页面、组件或单文件 DEMO 时使用此 skill——AI 应**直接生成符合工程规范的 Vue 3 + OpenDesign 代码**（真实 O 组件 + --o- 设计 token + scoped SCSS + BEM + i18n），渲染出来即设计稿，无需"先出 HTML 再转代码"的中间步骤。提供页面结构推导（双入口分流：承接上游楼层规划/组件清单，或四步自推）、四大约束（视觉 Token / 组件用法 / 布局响应式 / 工程落地）、合规 SFC 起手模板、单文件 DEMO 的 UMD+CDN standalone HTML 渲染、组件选用速查、生成后自检清单（工程四维度 + 设计基本盘）。两个入口都以使用 OpenDesign 为前提：工程内代码要求目标仓 UI 库为 @opensig/opendesign（生成前先读目标仓根 AGENTS.md + rules/ 按其框架族/i18n/别名/SEO 约定适配）；单文件 DEMO 要求已确认使用 OpenDesign 设计系统——未使用 OpenDesign 的自由视觉单文件生成不适用本 skill。复用 opendesign-tokens 与 opendesign-components，不重复其内容。
-last_update: 2026-12-14
+last_update: 2026-12-22
 ---
 
 # OpenDesign 代码直出指南
@@ -36,6 +36,8 @@ last_update: 2026-12-14
 2. **确认使用** → 进本 skill，渲染方式走 [references/standalone-rendering.md](references/standalone-rendering.md)（UMD + CDN 单文件 HTML）。
 3. **不使用**（自由视觉原型）→ **不进本 skill**——本 skill 的组件、token 与工程规则对非 OpenDesign 场景全部错位，此类生成由会话按通用 HTML 原型规范直接产出。
 4. 页面需要**站点级组件**（OHeader / OFooter / OCookieNotice 等承担整站骨架的组件）时先核对前提：项目文件可见已使用 OpenDesignPlus（package.json 依赖 / 页面 import），或需求形态高度契合（整站导航 / 页脚 / Cookie 提示 / 门户首页类）且需求方确认使用——前提成立时，这些组件的加载链不在本 skill 的通用组件清单内，见 [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md) 的单文件加载清单；前提不成立时按目标站点实际结构手写还原，不默认套用。
+
+**从零新建多页网站项目**（给的是完整站点，不是给已有工程加页面）：已选用 OpenDesign 时，先用 [`opendesign-application`](../opendesign-application/SKILL.md) 的 Nuxt / Vue SPA 脚手架起项目——主题、样式、站点级组件与 `#icons` 图标已在模板配好——再按本 skill 写页面与组件代码。未选用 OpenDesign 的项目不套用该模板、组件或主题。
 
 与 [`../opendesign-design/SKILL.md`](../opendesign-design/SKILL.md) 的 HTML 设计原型是两条路：那边**手写 HTML**、不依赖组件库渲染（面向设计表达，可转译 Vue SFC）；本入口的单文件 DEMO 用 UMD + CDN 渲染**真实 OpenDesign 组件**，是可运行交付物。
 

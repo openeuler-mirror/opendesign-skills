@@ -6,6 +6,18 @@
 
 ---
 
+## 2026-12-22
+
+### 修正
+- 补齐同日上一条变更的正文落点：新建多页网站项目的入口指引此前只写进了本 CHANGELOG 与两份参考文件，`SKILL.md`「适用前提」正文缺失该段，现已补入（含脚手架起项目的指路与未选用 OpenDesign 时不套用的边界）。
+
+### 更新
+- `SKILL.md`「适用前提」补新建多页网站项目的入口指引：已选用 OpenDesign 且从零建站时，先用 `opendesign-application` 的 Nuxt / Vue SPA 脚手架起项目（主题、样式、站点级组件与 `#icons` 图标已配置），再按本 skill 写页面与组件代码；未选用 OpenDesign 的项目不套用模板、组件或主题。
+- `references/engineering-rules.md` §3 与 `references/checklist.md` ④ 补静态站点/SSR 首屏约束：关键正文与标题直接写在模板里，`useScreen()` 条件渲染放 `<ClientOnly>` 且 `#fallback` 可读，主题切换不隐藏正文。
+- `SKILL.md` frontmatter `last_update` → 2026-12-22。
+
+---
+
 ## 2026-12-14
 
 ### 新增

@@ -37,7 +37,7 @@ OpenDesign 有六套独立主题（对应六个开源社区），每套分 light
 ```typescript
 createTheme({
   cookieKey: 'opendesign-theme',
-  cookieDomain: '',
+  cookieDomain: typeof window !== 'undefined' ? window.location.hostname : '',
   attribute: 'data-o-theme',
   attributeLightValue: 'e.light',
   attributeDarkValue: 'e.dark',
@@ -47,7 +47,7 @@ createTheme({
 两个易错配置：
 
 - **`attributeLightValue` / `attributeDarkValue` 必须与引入的 token 主题取值对齐**（如 `e.light` / `e.dark`）。这两个参数缺省时默认写 `light` / `dark`，而 token CSS 的选择器是 `[data-o-theme="e.light"]`——不配会导致切换后 token 不生效。
-- **`cookieKey` 与 `cookieDomain` 缺一不可**（`cookieDomain` 可传空串），缺了 `setTheme` 只改 DOM、不落盘，刷新后回退到系统偏好。
+- **`cookieKey` 与 `cookieDomain` 缺一不可，且 `cookieDomain` 不能传空串**——传当前站点主机名（`window.location.hostname`）或父域（如 `.example.com`）。空串会触发控制台告警且 `setTheme` 只改 DOM、不落盘，刷新后回退到系统偏好。
 
 **SSR 守卫在 `createTheme` 内部**：插件已做 `typeof window !== 'undefined'` 守卫，SSR 时仅 provide 符号、不执行 DOM 与 cookie 操作，因此 Nuxt 侧可以放心把插件注册成全栈插件（见第 4 节）。
 
@@ -75,7 +75,7 @@ app.use(router)
 // attributeLightValue / attributeDarkValue 与 Token CSS 的 data-o-theme 值对齐
 app.use(createTheme({
   cookieKey: 'opendesign-theme',
-  cookieDomain: '',
+  cookieDomain: window.location.hostname,
   attribute: 'data-o-theme',
   attributeLightValue: 'e.light',
   attributeDarkValue: 'e.dark',
@@ -99,7 +99,7 @@ import { createTheme } from '@opendesign-plus/composables'
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.use(createTheme({
     cookieKey: 'opendesign-theme',
-    cookieDomain: '',
+    cookieDomain: typeof window !== 'undefined' ? window.location.hostname : '',
     attribute: 'data-o-theme',
     attributeLightValue: 'e.light',
     attributeDarkValue: 'e.dark',
@@ -109,20 +109,24 @@ export default defineNuxtPlugin((nuxtApp) => {
 
 ### 为什么是全栈插件而不是 `.client`
 
-主题插件曾用 `theme.client.ts`（仅客户端），结果 SSR 渲染时 `useTheme()` 找不到 inject 符号、控制台告警。改成全栈插件后，SSR 期间 `createTheme` 也完成 provide（内部 SSR 守卫保证不碰 DOM），客户端 hydrate 后再接管 DOM 属性与 cookie 读写。
+主题插件曾用 `theme.client.ts`（仅客户端），结果 SSR 渲染时 `useTheme()` 找不到 inject 符号、控制台告警。改成全栈插件后，SSR 期间 `createTheme` 也完成 provide（内部 SSR 守卫保证不碰 DOM），客户端在插件初始化阶段（hydration 前）接管 DOM 属性与 cookie 读写。
 
 ### SSR 默认主题：`app.vue` 的 `useHead`
 
-SSR 期间 `createTheme` 不写 DOM，`data-o-theme` 的初始值由 `app.vue` 的 `useHead` 提供，与客户端 `createTheme` 初始值对齐、避免 hydration 不匹配：
+SSR 期间 `createTheme` 不写 DOM，`data-o-theme` 的初始值由 `app.vue` 的 `useHead` 只在服务端输出（`import.meta.server`），客户端不再用 `useHead` 写该属性——否则 hydration 会把 `createTheme` 已按 cookie/系统偏好设置的属性重置回 `e.light`：
 
 ```typescript
 // app/app.vue（节选）
-useHead({
-  htmlAttrs: {
-    'data-o-theme': 'e.light',
-  },
-})
+if (import.meta.server) {
+  useHead({
+    htmlAttrs: {
+      'data-o-theme': 'e.light',
+    },
+  })
+}
 ```
+
+**静态首屏与客户端接管**：SSG 生成的 HTML 固定带 `data-o-theme="e.light"` 与正文、样式链接；浏览器接管时客户端 `createTheme` 在 Nuxt 插件初始化阶段（hydration 前）读取主题 cookie，没有 cookie 就跟随系统 `prefers-color-scheme`，把属性设为 `e.light` / `e.dark`。因此首次访问且系统偏好深色时，静态 HTML 先按浅色显示，浏览器接管后切到深色——服务端输出与客户端首帧可能不同步，属已知边界；主题切换只改 `data-o-theme` 与 token，不得隐藏整页或正文来避免切换。验收时同时看原始 HTML 的属性与正文，以及浏览器里初始化、切换后的实际主题（含刷新后 cookie 保持）。
 
 ### `OPlusConfigProvider` 接线
 
@@ -219,10 +223,12 @@ const onChangeTheme = (val: string) => {
 | 坑 | 现象 | 修正 |
 |----|------|------|
 | `attributeLightValue` / `attributeDarkValue` 缺省或配成 `light` / `dark` | 切换后 token 不生效（token 选择器是 `[data-o-theme="e.light"]`） | 与引入的 token 主题取值对齐（`e.light` / `e.dark`） |
-| `cookieKey` / `cookieDomain` 缺一 | `setTheme` 只改 DOM 不落盘，刷新后回退（初始化按 cookie → 系统偏好重定） | 两参都传（`cookieDomain` 可传空串） |
+| `cookieKey` / `cookieDomain` 缺一或 `cookieDomain` 为空串 | 控制台告警；`setTheme` 只改 DOM 不落盘，刷新后回退（初始化按 cookie → 系统偏好重定） | 两参都传，`cookieDomain` 传当前主机名或父域（如 `window.location.hostname` / `.example.com`） |
 | 改社区只改了 token CSS 引入 | `createTheme` 属性值还是旧社区，切 dark 后 token 选择器不命中 | 按第 6 节同步全部同步点（Nuxt 3 处 / SPA 2 处） |
 | Nuxt 主题插件用 `theme.client.ts`（仅客户端） | SSR 渲染时 `useTheme()` 报 inject 符号未找到警告 | 用全栈 `plugins/theme.ts`，`createTheme` 内部自带 SSR 守卫 |
 | 用了组件包的同名 `useTheme` | 主题切换不落 `data-o-theme` / cookie | 明暗切换一律用 `@opendesign-plus/composables` 的 `useTheme` |
+| 为防主题切换闪烁把正文隐藏到 `onMounted` 后或空 `#fallback` 的 `<ClientOnly>` | 静态 HTML 缺正文，首屏空白或只有壳 | 正文留在预渲染内容里；主题只改属性与 token，客户端专属部分（如导航栏）用可读的 `#fallback` |
+| 客户端 `useHead` 也写 `data-o-theme="e.light"` | hydration 把 `createTheme` 按 cookie/系统偏好设置的属性重置回 `e.light`（class 可能仍是 dark，属性与 class 不一致） | 仅在 `import.meta.server` 时用 `useHead` 输出默认属性，客户端交给 `createTheme` |
 
 ---
 

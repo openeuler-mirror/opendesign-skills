@@ -8,6 +8,10 @@
 
 这是一个基于 **Vite + Vue 3 + Pinia** 的单页应用（SPA）脚手架，集成了 OpenDesign 设计系统。无 SSR，无 hydration 问题，适合后台管理、工具站、不需要 SEO 的应用。
 
+> 首次使用先执行 `pnpm install`；新增或修改 SVG 图标后先执行 `pnpm gen:icon`。常用命令：`pnpm dev`（开发）、`pnpm build`（构建，内含类型检查，产物 `dist/`）、`pnpm preview`（本地预览）、`pnpm gen:icon`（生成图标组件）。
+>
+> pnpm 11 默认不执行依赖的构建脚本，干净安装遇到 `ERR_PNPM_IGNORED_BUILDS` 报错时，先核对报错列出的依赖（本模板常见 `@parcel/watcher`、`vue-demi`）是否为可信的已知包，再执行 `pnpm approve-builds` 批准确认可信的依赖并重新安装——逐个核对后批准，不无条件全批，来路不明的构建脚本不应放行。
+
 ---
 
 ## 一、架构约束（红线）
@@ -347,7 +351,7 @@ export const useXxxStore = defineStore('xxx', () => {
 **规范**：
 - 仅用 Composition API 风格（setup store），不用 Options API 风格
 - 命名 = `use` + 语义 + `Store`
-- 主题默认 light 模式
+- 主题默认值由 `createTheme` 管理（无 cookie 时跟随系统 `prefers-color-scheme`，初始默认 light）
 - store 之间可以互相调用：`const userStore = useUserStore()`
 
 ### 5.3 SCSS Mixin
@@ -473,7 +477,7 @@ import { AppIconSun, AppIconMoon } from '#icons'
 > 常见反模式与违规修正见同一 skill → conventions 的「常见违规示例与修正」及「Code Review 检查清单」。
 
 SPA 专属补充：
-- 主题默认 light 模式
+- 主题默认值由 `createTheme` 管理（无 cookie 时跟随系统 `prefers-color-scheme`，初始默认 light）
 - 组件应显式 `import`，不全局注册
 
 ### 7.4 响应式策略优先级
@@ -550,4 +554,4 @@ SPA 专属补充：
 
 ---
 
-**最后更新**：2026-08-10（集成 @opendesign-plus/components OHeader/OFooter + createTheme 主题管理 + Vue Router）
+**最后更新**：2026-12-22（主题默认值与 `createTheme` 初始化行为对齐真实实现；补首次安装说明与 pnpm 11 构建脚本批准处理）

@@ -10,13 +10,15 @@ import { useTheme } from '@opendesign-plus/composables'
 
 const { theme } = useTheme()
 
-// SSR 默认主题：设置 data-o-theme="e.light"，与客户端 createTheme 初始值对齐，
-// 避免 hydration 不匹配。客户端 hydrate 后由 plugins/theme.ts 接管。
-useHead({
-  htmlAttrs: {
-    'data-o-theme': 'e.light',
-  },
-})
+// SSR 默认主题：仅服务端通过 useHead 输出 data-o-theme="e.light"，作为首屏 HTML 的确定默认值。
+// 客户端不要再用 useHead 写 data-o-theme：hydration 时会覆盖 createTheme 已按 cookie/系统偏好设置的属性。
+if (import.meta.server) {
+  useHead({
+    htmlAttrs: {
+      'data-o-theme': 'e.light',
+    },
+  })
+}
 </script>
 
 <template>
