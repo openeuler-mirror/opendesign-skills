@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-26
+
+### 修正
+
+- **gen:token 适用场景框定修正**：旧文「仅用于 @opensig/opendesign-token 令牌包的构建、业务项目不需要运行」对自建品牌主题场景不成立——自建品牌 token 的项目 fork 官方主题 token 源改值后，需用本命令生成自有前缀（如 v.light/v.dark）的两档主题 CSS。SKILL.md「谁需要哪些命令」表与 gen:token 节、references/gen-token.md Part A 同批改写；token 源写法、`data-o-theme` 取值规则与防呆细节指针指向 opendesign-tokens skill 新增的自定义品牌主题参考（tokens-custom.md）。
+
 ## 2026-12-22
 
 ### 更新

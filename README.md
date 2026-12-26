@@ -39,7 +39,7 @@ pnpx skills experimental_install
 | [opendesign-application](#opendesign-application) | `@opensig/opendesign` + `@opensig/opendesign-token` | 工程化落地指南（主题集成 + 样式基础设施 + 脚手架 + Code Review） | [SKILL.md](skills/opendesign-application/SKILL.md) | [CHANGELOG.md](skills/opendesign-application/CHANGELOG.md) |
 | [opendesign-components](#opendesign-components) | `@opensig/opendesign` | 52 个 Vue 3 UI 组件 | [SKILL.md](skills/opendesign-components/SKILL.md) | [CHANGELOG.md](skills/opendesign-components/CHANGELOG.md) |
 | [opendesign-scripts](#opendesign-scripts) | `@opensig/open-scripts` | 5 个 CLI 构建命令 | [SKILL.md](skills/opendesign-scripts/SKILL.md) | [CHANGELOG.md](skills/opendesign-scripts/CHANGELOG.md) |
-| [opendesign-tokens](#opendesign-tokens) | `@opensig/opendesign-token` | 3 套主题的设计令牌体系 | [SKILL.md](skills/opendesign-tokens/SKILL.md) | [CHANGELOG.md](skills/opendesign-tokens/CHANGELOG.md) |
+| [opendesign-tokens](#opendesign-tokens) | `@opensig/opendesign-token` | 6 套主题的设计令牌体系 + 自定义品牌主题链路 | [SKILL.md](skills/opendesign-tokens/SKILL.md) | [CHANGELOG.md](skills/opendesign-tokens/CHANGELOG.md) |
 | [opendesign-design](#opendesign-design) | 无 npm 包 | 27 个组件设计规范 + 8 楼层模板 + 536 变体 + 187 图标 | [SKILL.md](skills/opendesign-design/SKILL.md) | [CHANGELOG.md](skills/opendesign-design/CHANGELOG.md) |
 | [opendesign-codegen](#opendesign-codegen) | `@opensig/opendesign` + `@opensig/opendesign-token` | 设计意图直出合规 Vue+OpenDesign 代码（约束 + SFC 模板 + 示例） | [SKILL.md](skills/opendesign-codegen/SKILL.md) | [CHANGELOG.md](skills/opendesign-codegen/CHANGELOG.md) |
 | [opendesign-plus](#opendesign-plus) | `@opendesign-plus/components` + `@opendesign-plus/composables` | 10 个站点级组件（站点导航 / 页脚 / Cookie 提示 / 导航工具项 / 全局配置）+ 4 组组合式函数 + 单文件 UMD 加载清单 | [SKILL.md](skills/opendesign-plus/SKILL.md) | [CHANGELOG.md](skills/opendesign-plus/CHANGELOG.md) |
@@ -214,6 +214,8 @@ skills/opendesign-scripts/
 | `u` | openUBMC | openUBMC 品牌色 | [tokens-openubmc.md](skills/opendesign-tokens/references/tokens-openubmc.md) |
 
 通用 token 参考（颜色、间距、圆角等）：[tokens.md](skills/opendesign-tokens/references/tokens.md)
+
+自定义品牌主题（六套官方主题都不符合品牌取值时，fork 官方 token 源 → gen:token 生成自有前缀两档主题，含选择器兼容矩阵与防呆测试）：[tokens-custom.md](skills/opendesign-tokens/references/tokens-custom.md)
 
 **目录结构**：
 ```

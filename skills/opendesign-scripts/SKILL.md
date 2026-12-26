@@ -1,7 +1,7 @@
 ---
 name: opendesign-scripts
 description: OpenDesign 构建脚本工具使用指南。当需要使用 @opensig/open-scripts CLI 工具进行图标生成、SVG 清理、组件构建、样式编译、设计令牌生成时使用此 skill。支持 5 个命令：gen:icon（SVG 转 Vue 图标组件）、clean:svg（SVG 清理优化）、build:component（Vue 组件库构建）、build:style（SCSS 样式编译）、gen:token（设计令牌 CSS 变量生成）。使用场景：(1) 配置和执行构建脚本，(2) 编写图标/令牌配置文件，(3) 了解构建流程和命令用法
-last_update: 2026-12-22
+last_update: 2026-12-26
 ---
 
 # OpenDesign Scripts 使用指南
@@ -42,9 +42,10 @@ open-scripts 的 5 个命令分为两类使用场景。请根据你的项目类�
 
 ### 业务项目开发（使用 OpenDesign 组件库的网站/应用）
 
-业务项目**不需要** `build:component`、`build:style` 和 `gen:token`：
+业务项目**不需要** `build:component` 和 `build:style`：
 - `build:component` / `build:style` 专门用于构建组件库 npm 包，业务项目直接安装 `@opensig/opendesign` 即可
-- `gen:token` 专门用于构建 `@opensig/opendesign-token` 包，业务项目直接安装该包并引入对应主题的 CSS 文件即可（参见 opendesign-components skill 的安装章节）
+
+`gen:token` 分两种情况：使用六套官方主题的业务项目直接安装 `@opensig/opendesign-token` 并引入对应主题的 CSS 文件即可（参见 opendesign-components skill 的安装章节），无需自行生成；**自建品牌主题**的项目除外——fork 官方主题 token 源改值后，需跑本命令生成自有前缀的两档主题 CSS（完整链路见 **opendesign-tokens** skill 的自定义品牌主题参考 [tokens-custom.md](../opendesign-tokens/references/tokens-custom.md)）。
 
 业务项目可能用到的命令：
 
@@ -52,6 +53,7 @@ open-scripts 的 5 个命令分为两类使用场景。请根据你的项目类�
 |------|---------|
 | `gen:icon` | 项目有自己的自定义图标（非组件库内置图标）时，将 SVG 转为 Vue 组件以便统一使用 |
 | `clean:svg` | 清理设计师交付的原始 SVG（可选，视 SVG 质量而定） |
+| `gen:token` | 六套官方主题都不符合品牌取值、要自建品牌主题时，从 fork 的 token 源生成自有前缀两档主题 CSS（token 源写法与防呆见 opendesign-tokens skill 的自定义品牌主题参考） |
 
 ---
 
@@ -323,7 +325,7 @@ open-scripts build:style
 
 从 JSON 格式的设计令牌定义文件，生成多主题的 CSS 变量文件和 VS Code 代码片段文件。用于将设计师在 Pixso/Figma 等工具中导出的令牌转换为前端可用的 CSS 自定义属性。
 
-**适用场景**：仅用于 `@opensig/opendesign-token` 令牌包的构建。业务项目**不需要**运行此命令——直接安装 `@opensig/opendesign-token` 并引入对应主题的 CSS 文件即可：
+**适用场景**：两类——① `@opensig/opendesign-token` 令牌包自身的构建；② **自建品牌主题**的项目：六套官方主题都不符合品牌取值时，fork 一套官方主题的 token JSON 改值，用本命令生成自有前缀（如 `v.light` / `v.dark`）的两档主题 CSS（token 源怎么起步、`data-o-theme` 取值规则、防呆测试，见 **opendesign-tokens** skill 的自定义品牌主题参考 [tokens-custom.md](../opendesign-tokens/references/tokens-custom.md)）。使用官方主题的业务项目**不需要**运行此命令——直接安装 `@opensig/opendesign-token` 并引入对应主题的 CSS 文件即可：
 
 ```bash
 pnpm add @opensig/opendesign-token
