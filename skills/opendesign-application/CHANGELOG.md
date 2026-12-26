@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-26
+
+### 新增
+
+- theme-system.md 新增「自建品牌主题接入」节（第 7 节，原「常见坑」顺延为第 8 节）：自建两档主题 CSS 顶替官方主题 CSS 的引入位置（顺序红线不变、响应式与字体继续引上游）、`createTheme` 取值对齐自建值、同步点对照社区切换清单；常见坑表补「裸 light/dark 与漏带 -raw 两条」一行。token 源侧完整链路指针指向 opendesign-tokens skill 的自定义品牌主题参考（tokens-custom.md）。SKILL.md 起手式、触发场景与 description 同批补自建品牌主题入口。
+
 ## 2026-12-22
 
 ### 更新

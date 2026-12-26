@@ -1,7 +1,7 @@
 ---
 name: opendesign-application
-description: OpenDesign 工程化落地指南。当开发者要新建或改造项目采用 @opensig/opendesign 设计系统、集成主题系统（createTheme 插件 + useTheme composable + SSR/SPA 差异 + 社区切换）、搭建全局样式基础设施（SCSS mixin 全局注入 + 栅格容器 + 楼层结构）、对比 Nuxt vs Vite SPA 工程形态、或在 code review 时检视 OpenDesign 是否被正确使用（:deep 禁令、token 优先、组件优先）时使用此 skill。提供两套可运行脚手架（templates/nuxt、templates/vue-spa）与工程化专题参考。不重复组件 API（→ opendesign-components）、token 表（→ opendesign-tokens）、站点级组件（→ opendesign-plus）、设计稿生产（→ opendesign-design）、设计师侧代码直出（→ opendesign-codegen）、CLI 命令（→ opendesign-scripts）。
-last_update: 2026-12-22
+description: OpenDesign 工程化落地指南。当开发者要新建或改造项目采用 @opensig/opendesign 设计系统、集成主题系统（createTheme 插件 + useTheme composable + SSR/SPA 差异 + 社区切换 + 自建品牌主题接入）、搭建全局样式基础设施（SCSS mixin 全局注入 + 栅格容器 + 楼层结构）、对比 Nuxt vs Vite SPA 工程形态、或在 code review 时检视 OpenDesign 是否被正确使用（:deep 禁令、token 优先、组件优先）时使用此 skill。提供两套可运行脚手架（templates/nuxt、templates/vue-spa）与工程化专题参考。不重复组件 API（→ opendesign-components）、token 表（→ opendesign-tokens）、站点级组件（→ opendesign-plus）、设计稿生产（→ opendesign-design）、设计师侧代码直出（→ opendesign-codegen）、CLI 命令（→ opendesign-scripts）。
+last_update: 2026-12-26
 ---
 
 # OpenDesign 工程化落地指南
@@ -50,6 +50,7 @@ last_update: 2026-12-22
 
 - 新建项目要采用 OpenDesign，不知如何起手
 - 现有项目要接入 OpenDesign 主题系统（createTheme 插件 + 社区切换）
+- 六套官方主题都不符合品牌取值，要自建品牌主题 token（fork 官方 token 源生成自有前缀主题）
 - SCSS mixin 怎么全局注入、栅格容器怎么用
 - Nuxt SSR 与 Vite SPA 在 OpenDesign 集成上有什么差异
 - **code review 时检视 OpenDesign 是否被正确使用**（:deep 禁令、token 优先、组件优先、样式引入顺序）
@@ -68,7 +69,7 @@ last_update: 2026-12-22
 
 ### 起手式
 
-1. 选定社区主题（`e` / `a` / `k` / `m` / `g` / `u`）——见 [`../opendesign-tokens/SKILL.md`](../opendesign-tokens/SKILL.md) 的六社区说明
+1. 选定社区主题（`e` / `a` / `k` / `m` / `g` / `u`）——见 [`../opendesign-tokens/SKILL.md`](../opendesign-tokens/SKILL.md) 的六社区说明；六套官方主题都不符合品牌取值时走自建品牌主题（见 [theme-system 第 7 节](references/theme-system.md)与 opendesign-tokens skill 的自定义品牌主题参考）
 2. 确认项目选用 OpenDesign 后，clone 对应脚手架（Nuxt 或 Vite SPA）作为起点
 3. 把 token CSS 引入与 `createTheme` 的 `attributeLightValue` / `attributeDarkValue` 换成你选的社区取值（Nuxt 另含 `app.vue` 的 `useHead` 默认 `data-o-theme` 值，同步点清单见 theme-system.md）
 4. 按部署目标确认构建方式：Nuxt 模板在 SSR 与 SSG 之间二选一，命令、产物与访问方式见下方「Nuxt 模板的静态站点与首屏接管」；SPA 模板执行 `pnpm build` 产出静态 `dist/`，交给任意静态托管，本地预览用 `pnpm preview`

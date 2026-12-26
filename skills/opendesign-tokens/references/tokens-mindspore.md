@@ -1,6 +1,6 @@
 > ← [Token 索引](../SKILL.md) · [README](../../../README.md)
 
-> 本文档对应 @opensig/opendesign-token **v0.1.1**（2026-06 生成），最低依赖版本 ≥0.1.1。具体 token 在哪个版本引入/变更/删除，查 [`ReleaseNote`](https://raw.atomgit.com/openeuler/opendesign-token/blobs/9315d89bfe0c8538b75df2907f6ad8c2e9e235ba/ReleaseNote.md)。
+> 本文档对应 @opensig/opendesign-token **v0.1.2**（2026-12 发布；相对 0.1.1 仅修复鸿蒙字体「声」字字形，token 值无变化），最低依赖版本 ≥0.1.1。具体 token 在哪个版本引入/变更/删除，查 [`ReleaseNote`](https://raw.atomgit.com/openeuler/opendesign-token/blobs/2637aedcb7023f113f625903933fce2384228723/ReleaseNote.md)。
 
 # Mindspore 主题 Token 色值参考（m）
 

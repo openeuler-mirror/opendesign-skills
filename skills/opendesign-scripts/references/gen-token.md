@@ -6,9 +6,9 @@
 
 `gen:token` 命令从 JSON 格式的设计令牌定义文件，生成多主题的 CSS 变量文件和 VS Code 代码片段文件。用于将设计师在 Pixso/Figma 等工具中导出的令牌数据转换为前端可直接使用的 CSS 自定义属性（Custom Properties）。
 
-**适用场景**：仅用于 `@opensig/opendesign-token` 令牌包的构建流程。该命令的产物最终发布为 `@opensig/opendesign-token` npm 包。
+**适用场景**：两类。其一，`@opensig/opendesign-token` 令牌包自身的构建流程，产物最终发布为该 npm 包；其二，**自建品牌主题**——六套官方主题都不符合品牌取值时，fork 一套官方主题的 token JSON 改值，用本命令生成自有前缀（如 `v.light` / `v.dark`）的两档主题 CSS（token 源怎么起步、`data-o-theme` 取值规则、`-raw` 两条派生变量、键集合防呆，见 **opendesign-tokens** skill 的 [tokens-custom.md](../../opendesign-tokens/references/tokens-custom.md)）。
 
-**业务项目不需要运行此命令**。OpenDesign 的设计令牌已经预构建在 `@opensig/opendesign-token` 包中，业务项目直接安装并引入对应主题的 CSS 文件即可：
+**使用官方主题的业务项目不需要运行此命令**。OpenDesign 的设计令牌已经预构建在 `@opensig/opendesign-token` 包中，直接安装并引入对应主题的 CSS 文件即可：
 
 ```bash
 pnpm add @opensig/opendesign-token

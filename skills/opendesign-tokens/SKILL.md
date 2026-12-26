@@ -1,17 +1,17 @@
 ---
 name: opendesign-tokens
-description: OpenDesign 设计 Token 指南。当需要使用 @opensig/opendesign-token 包中的 CSS 变量时使用此 skill。包含六套主题（openEuler/Ascend/Kunpeng/Mindspore/openGauss/openUBMC）的完整 token 体系，支持颜色、间距、圆角、字体、阴影、响应式排版、栅格系统等所有设计令牌。使用场景：(1) 查找颜色值对应的语义 token，(2) 获取间距/圆角/字体的 token 名称，(3) 了解六套主题的差异，(4) 代码中使用 CSS 变量替代硬编码值，(5) 使用响应式 token 实现多断点适配，(6) 引入鸿蒙字体文件并使用字体族/字重 token（含七档字重、拉丁/中文自动分流、按字重按需引入）
-last_update: 2026-10-30
+description: OpenDesign 设计 Token 指南。当需要使用 @opensig/opendesign-token 包中的 CSS 变量时使用此 skill。包含六套主题（openEuler/Ascend/Kunpeng/Mindspore/openGauss/openUBMC）的完整 token 体系，支持颜色、间距、圆角、字体、阴影、响应式排版、栅格系统等所有设计令牌。使用场景：(1) 查找颜色值对应的语义 token，(2) 获取间距/圆角/字体的 token 名称，(3) 了解六套主题的差异，(4) 代码中使用 CSS 变量替代硬编码值，(5) 使用响应式 token 实现多断点适配，(6) 引入鸿蒙字体文件并使用字体族/字重 token（含七档字重、拉丁/中文自动分流、按字重按需引入），(7) 自定义品牌主题——六套官方主题都不符合品牌取值时，fork 官方主题 token 源改值、用 gen:token 生成自有前缀（如 v.light/v.dark）的两档主题 CSS（含 data-o-theme 取值规则、-raw 两条派生变量、键集合防呆）
+last_update: 2026-12-26
 ---
 
 # OpenDesign 设计 Token 指南
 
-> 本 Skill 对应 @opensig/opendesign-token **v0.1.1**（2026-06 生成），最低依赖版本 ≥0.1.1
+> 本 Skill 对应 @opensig/opendesign-token **v0.1.2**（2026-12 发布；相对 0.1.1 仅修复鸿蒙字体「声」字字形，token 值无变化），最低依赖版本 ≥0.1.1
 
 `@opensig/opendesign-token` 是 OpenDesign 组件库的设计令牌包，所有 token 使用 `--o-` 前缀。若项目使用了更早版本（<0.1.1），部分
 token（如七档字重、按需引入、拉丁/中文分流）可能不存在——使用 Skill 推荐的 token 时应先检查项目 `package.json` 中该包的版本，低于
 0.1.1 时提醒用户升级。具体某个 token 在哪个版本引入/变更/删除，查 [
-`ReleaseNote`](https://raw.atomgit.com/openeuler/opendesign-token/blobs/9315d89bfe0c8538b75df2907f6ad8c2e9e235ba/ReleaseNote.md)。
+`ReleaseNote`](https://raw.atomgit.com/openeuler/opendesign-token/blobs/2637aedcb7023f113f625903933fce2384228723/ReleaseNote.md)。
 
 组件库有六套独立主题（openEuler / Ascend / Kunpeng / Mindspore / openGauss / openUBMC），
 **每个社区项目在初始化时选定一套，不在六套主题之间运行时切换**。选定主题后，只需在浅色/深色模式之间切换。
@@ -146,6 +146,12 @@ document.documentElement.setAttribute('data-o-theme', 'u.dark')  // 深色
 
 - **推荐使用语义 token**（`--o-color-*`、`--o-gap-*` 等），它们会随 light/dark 自动适配
 - **不要直接使用调色板 token**（`--o-kleinblue-*`、`--o-green-*` 等），这些是内部实现
+
+---
+
+## 自定义品牌主题 Token
+
+六套官方主题都不符合品牌取值（品牌色、圆角风格等）时，不弃用 OpenDesign、也不从零自造变量——**fork 一套官方主题的 token JSON 改值**，用 `@opensig/open-scripts` 的 `gen:token` 生成自有前缀（如 `v.light` / `v.dark`）的两档主题 CSS。核心约束：变量名集合与官方主题完全相同（组件库消费的正是变量名）；`data-o-theme` 取值必须点分（裸 `light` / `dark` 会丢组件链个别规则）；`-raw` 两个派生变量须在自建源自带；响应式 / 栅格 / 字体继续引上游包产物。完整链路（token 源起步、选择器兼容矩阵、键集合防呆、装配审计）：[references/tokens-custom.md](references/tokens-custom.md)。
 
 ---
 
